@@ -35,7 +35,7 @@ jobs:
 
       - name: Build with DevTools
         id: build
-        uses: AxolotlBucketLabs/DevTools@cd05e444a26b3c63720b443961b3646e22307f56 # v4.0.4
+        uses: AxolotlBucketLabs/DevTools@latest
         with:
           project: .
           virions: .devtools-virions
