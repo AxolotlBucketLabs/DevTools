@@ -19,7 +19,6 @@ use const JSON_THROW_ON_ERROR;
 
 final class RepositoryMetadataTest extends TestCase
 {
-	private const COMPATIBILITY_BUILDER_VERSION = '4.0.4';
 	private const PHP_ACTION_VERSION = '1.0.0';
 
 	public function test_release_version_is_synchronized() : void
@@ -176,17 +175,13 @@ final class RepositoryMetadataTest extends TestCase
 		self::fail('The server dependency must be present in composer.lock.');
 	}
 
-	public function test_compatibility_monitor_checks_the_stable_builder_version() : void
+	public function test_compatibility_monitor_uses_the_latest_stable_builder_channel() : void
 	{
 		$workflow = file_get_contents(dirname(__DIR__, 2) . '/.github/workflows/axolotl-compatibility.yml');
 		self::assertIsString($workflow);
 		self::assertIsArray(yaml_parse($workflow));
 
-		self::assertSame(1, preg_match('/uses: AxolotlBucketLabs\\/DevTools@v([0-9]+\\.[0-9]+\\.[0-9]+)/', $workflow, $pin));
-		if (!isset($pin[1])) {
-			self::fail('Compatibility monitor must declare its pinned builder version.');
-		}
-		self::assertSame(self::COMPATIBILITY_BUILDER_VERSION, $pin[1]);
+		self::assertSame(1, preg_match('#uses: AxolotlBucketLabs/DevTools@latest#', $workflow));
 		self::assertStringContainsString('project: examples/HelloShared', $workflow);
 		self::assertStringContainsString('virions: examples', $workflow);
 		self::assertStringContainsString('SharedGreeting', $workflow);
