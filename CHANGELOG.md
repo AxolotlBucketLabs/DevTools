@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+## 4.1.3 - 2026-11-29
+
+### Fixed
+
+- Resolve the reusable virion build workflow for builds called from external repositories.
+
+### Changed
+
+- Use `@latest` in maintained compatibility and release workflows.
+- Refresh the ecosystem compatibility inventory and repository counts.
+
+### Compatibility
+
+- No runtime behavior or public APIs changed.
+- PHP 8.4 remains the minimum supported version. CI covers PHP 8.4 and 8.5.
+
 ## 4.1.2 - 2026-11-26
 
 ### Fixed
