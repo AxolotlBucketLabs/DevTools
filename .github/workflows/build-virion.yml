@@ -55,7 +55,7 @@ permissions:
 
 jobs:
   build:
-    uses: ./.github/workflows/build-plugin.yml
+    uses: AxolotlBucketLabs/DevTools/.github/workflows/build-plugin.yml@latest
     with:
       type: virion
       project: ${{ inputs.project }}
