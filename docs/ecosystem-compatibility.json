@@ -1193,6 +1193,14 @@
       "prepare_dependencies": false
     },
     {
+      "repository": "AxolotlBucketLabs/Customies",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false
+    },
+    {
       "repository": "AxolotlBucketLabs/FormImagesFix",
       "project": ".",
       "roles": [

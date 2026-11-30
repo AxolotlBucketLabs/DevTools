@@ -10,12 +10,12 @@ The table below summarizes the repository totals stored in `ecosystem.json`.
 
 | Organization | Repositories |
 | --- | ---: |
-| [AxolotlBucketLabs](https://github.com/AxolotlBucketLabs) | 16 |
+| [AxolotlBucketLabs](https://github.com/AxolotlBucketLabs) | 17 |
 | [NhanAZ-Plugins](https://github.com/NhanAZ-Plugins) | 90 |
 | [NhanAZ-Libraries](https://github.com/NhanAZ-Libraries) | 5 |
 | [thebigcrafter](https://github.com/thebigcrafter) | 24 |
 | [ReinfyTeam](https://github.com/ReinfyTeam) | 14 |
-| **Total** | **149** |
+| **Total** | **150** |
 
 ## Using the data
 
