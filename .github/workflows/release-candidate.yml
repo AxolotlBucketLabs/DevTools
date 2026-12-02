@@ -32,13 +32,13 @@ jobs:
           fi
 
       - name: Check out candidate source
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.candidate-commit }}
           persist-credentials: false
 
       - name: Check out Axolotl-PM PHP setup helper
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           repository: axolotl-pm/setup-php-action
           ref: 1.0.0
