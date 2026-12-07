@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Compatibility
+
+- Update the development baseline and compatibility checks to Axolotl-PM 5.52.0.
+
 ## 4.1.3 - 2026-11-29
 
 ### Fixed
