@@ -2,7 +2,7 @@
   "$schema": "./ecosystem.schema.json",
   "schema_version": 2,
   "scope": {
-    "description": "An inventory of public projects whose default-branch GitHub Actions workflow references DevTools or one of its reusable workflows.",
+    "description": "An inventory of active, public projects whose default-branch GitHub Actions workflow references DevTools or one of its reusable workflows.",
     "organizations": [
       "AxolotlBucketLabs",
       "NhanAZ-Plugins",
@@ -11,9 +11,9 @@
       "ReinfyTeam"
     ],
     "include_archived": false,
-    "repositories_inspected": 169,
-    "workflow_files_inspected": 204,
-    "counting_rule": "Count a repository when its public default-branch workflow references DevTools or one of DevTools' reusable workflows.",
+    "repositories_inspected": 172,
+    "workflow_files_inspected": 208,
+    "counting_rule": "Count a repository when its current public, non-archived default-branch workflow uses AxolotlBucketLabs/DevTools directly or calls one of its reusable workflows. Inventory refreshed 2026-12-13.",
     "exclusions": [
       {
         "name": "ScoreHud",
@@ -30,24 +30,36 @@
       {
         "name": "Documentation-only mentions",
         "reason": "Repositories that only mention DevTools in documentation are outside the project inventory."
+      },
+      {
+        "name": "Archived repositories",
+        "reason": "Archived repositories are excluded because include_archived is false."
+      },
+      {
+        "name": "Repositories without a current DevTools workflow reference",
+        "reason": "The current default branch contains no workflow invoking the DevTools action or one of its reusable workflows."
+      },
+      {
+        "name": "Repositories no longer publicly resolvable",
+        "reason": "Repositories returning 404 from the public GitHub API are excluded."
       }
     ]
   },
   "devtools": {
     "stable_version": "v4.2.0",
     "stable_commit": "b5331500e965ece802a81a066045340b625ac41b",
-    "reference_policy": "Use the maintained major channel for compatible updates or @latest to follow stable releases across major versions. Exact release tags and commit pins are also supported. This inventory records the current stable release, not each project's selected pin."
+    "reference_policy": "Use @latest to follow stable DevTools releases across major versions. Exact release tags and commit pins are also supported for projects that need a controlled version. This inventory records the current stable release, not each project's selected pin."
   },
   "summary": {
-    "total_repositories": 150,
+    "total_repositories": 138,
     "organization_totals": [
       {
         "organization": "AxolotlBucketLabs",
-        "repositories": 17
+        "repositories": 19
       },
       {
         "organization": "NhanAZ-Plugins",
-        "repositories": 90
+        "repositories": 87
       },
       {
         "organization": "NhanAZ-Libraries",
@@ -55,7 +67,7 @@
       },
       {
         "organization": "thebigcrafter",
-        "repositories": 24
+        "repositories": 13
       },
       {
         "organization": "ReinfyTeam",
@@ -71,8 +83,53 @@
     },
     {
       "organization": "AxolotlBucketLabs",
+      "name": "Commando",
+      "url": "https://github.com/AxolotlBucketLabs/Commando"
+    },
+    {
+      "organization": "AxolotlBucketLabs",
+      "name": "CustomAlerts",
+      "url": "https://github.com/AxolotlBucketLabs/CustomAlerts"
+    },
+    {
+      "organization": "AxolotlBucketLabs",
+      "name": "Customies",
+      "url": "https://github.com/AxolotlBucketLabs/Customies"
+    },
+    {
+      "organization": "AxolotlBucketLabs",
+      "name": "EconomyProviderAPI",
+      "url": "https://github.com/AxolotlBucketLabs/EconomyProviderAPI"
+    },
+    {
+      "organization": "AxolotlBucketLabs",
       "name": "FormAPI",
       "url": "https://github.com/AxolotlBucketLabs/FormAPI"
+    },
+    {
+      "organization": "AxolotlBucketLabs",
+      "name": "FormImagesFix",
+      "url": "https://github.com/AxolotlBucketLabs/FormImagesFix"
+    },
+    {
+      "organization": "AxolotlBucketLabs",
+      "name": "GHRP",
+      "url": "https://github.com/AxolotlBucketLabs/GHRP"
+    },
+    {
+      "organization": "AxolotlBucketLabs",
+      "name": "libpmform",
+      "url": "https://github.com/AxolotlBucketLabs/libpmform"
+    },
+    {
+      "organization": "AxolotlBucketLabs",
+      "name": "MultiWorld",
+      "url": "https://github.com/AxolotlBucketLabs/MultiWorld"
+    },
+    {
+      "organization": "AxolotlBucketLabs",
+      "name": "NPC",
+      "url": "https://github.com/AxolotlBucketLabs/NPC"
     },
     {
       "organization": "AxolotlBucketLabs",
@@ -96,13 +153,63 @@
     },
     {
       "organization": "AxolotlBucketLabs",
+      "name": "ResourcePackManager",
+      "url": "https://github.com/AxolotlBucketLabs/ResourcePackManager"
+    },
+    {
+      "organization": "AxolotlBucketLabs",
+      "name": "SimpleEconomy",
+      "url": "https://github.com/AxolotlBucketLabs/SimpleEconomy"
+    },
+    {
+      "organization": "AxolotlBucketLabs",
       "name": "SimplePacketHandler",
       "url": "https://github.com/AxolotlBucketLabs/SimplePacketHandler"
+    },
+    {
+      "organization": "AxolotlBucketLabs",
+      "name": "VanillaGenerator",
+      "url": "https://github.com/AxolotlBucketLabs/VanillaGenerator"
+    },
+    {
+      "organization": "NhanAZ-Libraries",
+      "name": "BedrockQuery",
+      "url": "https://github.com/NhanAZ-Libraries/BedrockQuery"
+    },
+    {
+      "organization": "NhanAZ-Libraries",
+      "name": "BlockData",
+      "url": "https://github.com/NhanAZ-Libraries/BlockData"
+    },
+    {
+      "organization": "NhanAZ-Libraries",
+      "name": "CustomToast",
+      "url": "https://github.com/NhanAZ-Libraries/CustomToast"
+    },
+    {
+      "organization": "NhanAZ-Libraries",
+      "name": "FrozenEffect",
+      "url": "https://github.com/NhanAZ-Libraries/FrozenEffect"
+    },
+    {
+      "organization": "NhanAZ-Libraries",
+      "name": "libBedrock",
+      "url": "https://github.com/NhanAZ-Libraries/libBedrock"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "aBuyParticles",
+      "url": "https://github.com/NhanAZ-Plugins/aBuyParticles"
     },
     {
       "organization": "NhanAZ-Plugins",
       "name": "AdvancedRules",
       "url": "https://github.com/NhanAZ-Plugins/AdvancedRules"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "Alias",
+      "url": "https://github.com/NhanAZ-Plugins/Alias"
     },
     {
       "organization": "NhanAZ-Plugins",
@@ -116,13 +223,43 @@
     },
     {
       "organization": "NhanAZ-Plugins",
+      "name": "AntiExplosions",
+      "url": "https://github.com/NhanAZ-Plugins/AntiExplosions"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "AntiFallDamage",
+      "url": "https://github.com/NhanAZ-Plugins/AntiFallDamage"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "AntiFurry",
+      "url": "https://github.com/NhanAZ-Plugins/AntiFurry"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
       "name": "AntiServerStop",
       "url": "https://github.com/NhanAZ-Plugins/AntiServerStop"
     },
     {
       "organization": "NhanAZ-Plugins",
+      "name": "AntiToolBox",
+      "url": "https://github.com/NhanAZ-Plugins/AntiToolBox"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
       "name": "AntiTrampleFarmland",
       "url": "https://github.com/NhanAZ-Plugins/AntiTrampleFarmland"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "ArcoLife",
+      "url": "https://github.com/NhanAZ-Plugins/ArcoLife"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "AutoClearLagg",
+      "url": "https://github.com/NhanAZ-Plugins/AutoClearLagg"
     },
     {
       "organization": "NhanAZ-Plugins",
@@ -161,13 +298,33 @@
     },
     {
       "organization": "NhanAZ-Plugins",
+      "name": "BuyFix",
+      "url": "https://github.com/NhanAZ-Plugins/BuyFix"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
       "name": "Calculator",
       "url": "https://github.com/NhanAZ-Plugins/Calculator"
     },
     {
       "organization": "NhanAZ-Plugins",
+      "name": "CoinAPI",
+      "url": "https://github.com/NhanAZ-Plugins/CoinAPI"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
       "name": "CommandBlocker",
       "url": "https://github.com/NhanAZ-Plugins/CommandBlocker"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "Coordinates",
+      "url": "https://github.com/NhanAZ-Plugins/Coordinates"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "CopyPasteBuildDP",
+      "url": "https://github.com/NhanAZ-Plugins/CopyPasteBuildDP"
     },
     {
       "organization": "NhanAZ-Plugins",
@@ -186,8 +343,28 @@
     },
     {
       "organization": "NhanAZ-Plugins",
+      "name": "CustomToastExample",
+      "url": "https://github.com/NhanAZ-Plugins/CustomToastExample"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
       "name": "DataCleaner",
       "url": "https://github.com/NhanAZ-Plugins/DataCleaner"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "DebugStick",
+      "url": "https://github.com/NhanAZ-Plugins/DebugStick"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "DevilMode",
+      "url": "https://github.com/NhanAZ-Plugins/DevilMode"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "Disable_TNT",
+      "url": "https://github.com/NhanAZ-Plugins/Disable_TNT"
     },
     {
       "organization": "NhanAZ-Plugins",
@@ -196,8 +373,28 @@
     },
     {
       "organization": "NhanAZ-Plugins",
+      "name": "EffectBlock-HiroTeam",
+      "url": "https://github.com/NhanAZ-Plugins/EffectBlock-HiroTeam"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
       "name": "EmojiAttack",
       "url": "https://github.com/NhanAZ-Plugins/EmojiAttack"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "FaceLogin",
+      "url": "https://github.com/NhanAZ-Plugins/FaceLogin"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "Farms",
+      "url": "https://github.com/NhanAZ-Plugins/Farms"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "Fly",
+      "url": "https://github.com/NhanAZ-Plugins/Fly"
     },
     {
       "organization": "NhanAZ-Plugins",
@@ -206,8 +403,53 @@
     },
     {
       "organization": "NhanAZ-Plugins",
+      "name": "FrameKeeper",
+      "url": "https://github.com/NhanAZ-Plugins/FrameKeeper"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "GolemAgent",
+      "url": "https://github.com/NhanAZ-Plugins/GolemAgent"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "GuardianJoin",
+      "url": "https://github.com/NhanAZ-Plugins/GuardianJoin"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "HealBar",
+      "url": "https://github.com/NhanAZ-Plugins/HealBar"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
       "name": "HealthLimit",
       "url": "https://github.com/NhanAZ-Plugins/HealthLimit"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "IDItem",
+      "url": "https://github.com/NhanAZ-Plugins/IDItem"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "isEvenOrOdd",
+      "url": "https://github.com/NhanAZ-Plugins/isEvenOrOdd"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "ItemDropText",
+      "url": "https://github.com/NhanAZ-Plugins/ItemDropText"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "ItemEffect",
+      "url": "https://github.com/NhanAZ-Plugins/ItemEffect"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "ItemSender",
+      "url": "https://github.com/NhanAZ-Plugins/ItemSender"
     },
     {
       "organization": "NhanAZ-Plugins",
@@ -216,13 +458,38 @@
     },
     {
       "organization": "NhanAZ-Plugins",
+      "name": "KeepInventory",
+      "url": "https://github.com/NhanAZ-Plugins/KeepInventory"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "KeepItems",
+      "url": "https://github.com/NhanAZ-Plugins/KeepItems"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "Mask",
+      "url": "https://github.com/NhanAZ-Plugins/Mask"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
       "name": "NapThe",
       "url": "https://github.com/NhanAZ-Plugins/NapThe"
     },
     {
       "organization": "NhanAZ-Plugins",
+      "name": "NetherReactor",
+      "url": "https://github.com/NhanAZ-Plugins/NetherReactor"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
       "name": "NoAD",
       "url": "https://github.com/NhanAZ-Plugins/NoAD"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "NoCraftItem",
+      "url": "https://github.com/NhanAZ-Plugins/NoCraftItem"
     },
     {
       "organization": "NhanAZ-Plugins",
@@ -251,6 +518,36 @@
     },
     {
       "organization": "NhanAZ-Plugins",
+      "name": "OpList",
+      "url": "https://github.com/NhanAZ-Plugins/OpList"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "Particles_Shape",
+      "url": "https://github.com/NhanAZ-Plugins/Particles_Shape"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "Pets",
+      "url": "https://github.com/NhanAZ-Plugins/Pets"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "PlayerVaults",
+      "url": "https://github.com/NhanAZ-Plugins/PlayerVaults"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "PocketMine-Plugin-Template",
+      "url": "https://github.com/NhanAZ-Plugins/PocketMine-Plugin-Template"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "PrismGhostBlock",
+      "url": "https://github.com/NhanAZ-Plugins/PrismGhostBlock"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
       "name": "ProfanityFilter",
       "url": "https://github.com/NhanAZ-Plugins/ProfanityFilter"
     },
@@ -258,6 +555,16 @@
       "organization": "NhanAZ-Plugins",
       "name": "RainbowChat",
       "url": "https://github.com/NhanAZ-Plugins/RainbowChat"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "RedSkyBlockX",
+      "url": "https://github.com/NhanAZ-Plugins/RedSkyBlockX"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "RegionProtect",
+      "url": "https://github.com/NhanAZ-Plugins/RegionProtect"
     },
     {
       "organization": "NhanAZ-Plugins",
@@ -270,9 +577,9 @@
       "url": "https://github.com/NhanAZ-Plugins/RulesBook"
     },
     {
-      "organization": "AxolotlBucketLabs",
-      "name": "SimpleEconomy",
-      "url": "https://github.com/AxolotlBucketLabs/SimpleEconomy"
+      "organization": "NhanAZ-Plugins",
+      "name": "SlapperParticle",
+      "url": "https://github.com/NhanAZ-Plugins/SlapperParticle"
     },
     {
       "organization": "NhanAZ-Plugins",
@@ -286,6 +593,11 @@
     },
     {
       "organization": "NhanAZ-Plugins",
+      "name": "StealSkin",
+      "url": "https://github.com/NhanAZ-Plugins/StealSkin"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
       "name": "TerrainGenerator",
       "url": "https://github.com/NhanAZ-Plugins/TerrainGenerator"
     },
@@ -293,6 +605,11 @@
       "organization": "NhanAZ-Plugins",
       "name": "TradeNPC",
       "url": "https://github.com/NhanAZ-Plugins/TradeNPC"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "Uncensor",
+      "url": "https://github.com/NhanAZ-Plugins/Uncensor"
     },
     {
       "organization": "NhanAZ-Plugins",
@@ -305,39 +622,94 @@
       "url": "https://github.com/NhanAZ-Plugins/VisibleBorder"
     },
     {
-      "organization": "NhanAZ-Libraries",
-      "name": "BlockData",
-      "url": "https://github.com/NhanAZ-Libraries/BlockData"
+      "organization": "NhanAZ-Plugins",
+      "name": "Wings",
+      "url": "https://github.com/NhanAZ-Plugins/Wings"
     },
     {
-      "organization": "NhanAZ-Libraries",
-      "name": "BedrockQuery",
-      "url": "https://github.com/NhanAZ-Libraries/BedrockQuery"
+      "organization": "NhanAZ-Plugins",
+      "name": "WorldsLoader",
+      "url": "https://github.com/NhanAZ-Plugins/WorldsLoader"
     },
     {
-      "organization": "NhanAZ-Libraries",
-      "name": "FrozenEffect",
-      "url": "https://github.com/NhanAZ-Libraries/FrozenEffect"
+      "organization": "ReinfyTeam",
+      "name": "AntiVPN",
+      "url": "https://github.com/ReinfyTeam/AntiVPN"
     },
     {
-      "organization": "NhanAZ-Libraries",
-      "name": "libBedrock",
-      "url": "https://github.com/NhanAZ-Libraries/libBedrock"
+      "organization": "ReinfyTeam",
+      "name": "BVC-PM",
+      "url": "https://github.com/ReinfyTeam/BVC-PM"
+    },
+    {
+      "organization": "ReinfyTeam",
+      "name": "DiscordWebhookAPI",
+      "url": "https://github.com/ReinfyTeam/DiscordWebhookAPI"
+    },
+    {
+      "organization": "ReinfyTeam",
+      "name": "FakeWaterdogTransfer",
+      "url": "https://github.com/ReinfyTeam/FakeWaterdogTransfer"
+    },
+    {
+      "organization": "ReinfyTeam",
+      "name": "FancyPlayerCount",
+      "url": "https://github.com/ReinfyTeam/FancyPlayerCount"
+    },
+    {
+      "organization": "ReinfyTeam",
+      "name": "libpf",
+      "url": "https://github.com/ReinfyTeam/libpf"
+    },
+    {
+      "organization": "ReinfyTeam",
+      "name": "libpmcurl",
+      "url": "https://github.com/ReinfyTeam/libpmcurl"
+    },
+    {
+      "organization": "ReinfyTeam",
+      "name": "libpmform",
+      "url": "https://github.com/ReinfyTeam/libpmform"
+    },
+    {
+      "organization": "ReinfyTeam",
+      "name": "LibVapmPMMP",
+      "url": "https://github.com/ReinfyTeam/LibVapmPMMP"
+    },
+    {
+      "organization": "ReinfyTeam",
+      "name": "SlapBack",
+      "url": "https://github.com/ReinfyTeam/SlapBack"
+    },
+    {
+      "organization": "ReinfyTeam",
+      "name": "Slapper",
+      "url": "https://github.com/ReinfyTeam/Slapper"
+    },
+    {
+      "organization": "ReinfyTeam",
+      "name": "SlapperCooldown",
+      "url": "https://github.com/ReinfyTeam/SlapperCooldown"
+    },
+    {
+      "organization": "ReinfyTeam",
+      "name": "SlapperParticles",
+      "url": "https://github.com/ReinfyTeam/SlapperParticles"
+    },
+    {
+      "organization": "ReinfyTeam",
+      "name": "SlapperRotation",
+      "url": "https://github.com/ReinfyTeam/SlapperRotation"
     },
     {
       "organization": "thebigcrafter",
-      "name": "AdvancedPluginManager",
-      "url": "https://github.com/thebigcrafter/AdvancedPluginManager"
+      "name": "Hydrogen",
+      "url": "https://github.com/thebigcrafter/Hydrogen"
     },
     {
       "organization": "thebigcrafter",
-      "name": "BetterConfig",
-      "url": "https://github.com/thebigcrafter/BetterConfig"
-    },
-    {
-      "organization": "thebigcrafter",
-      "name": "HyperBackup",
-      "url": "https://github.com/thebigcrafter/HyperBackup"
+      "name": "ktpmpl-cfs",
+      "url": "https://github.com/thebigcrafter/ktpmpl-cfs"
     },
     {
       "organization": "thebigcrafter",
@@ -393,426 +765,6 @@
       "organization": "thebigcrafter",
       "name": "KygekWhitelistKick",
       "url": "https://github.com/thebigcrafter/KygekWhitelistKick"
-    },
-    {
-      "organization": "thebigcrafter",
-      "name": "LuckyPlayer",
-      "url": "https://github.com/thebigcrafter/LuckyPlayer"
-    },
-    {
-      "organization": "thebigcrafter",
-      "name": "libMCUnicodeChars",
-      "url": "https://github.com/thebigcrafter/libMCUnicodeChars"
-    },
-    {
-      "organization": "thebigcrafter",
-      "name": "XPShop",
-      "url": "https://github.com/thebigcrafter/XPShop"
-    },
-    {
-      "organization": "thebigcrafter",
-      "name": "oh-my-pmmp",
-      "url": "https://github.com/thebigcrafter/oh-my-pmmp"
-    },
-    {
-      "organization": "ReinfyTeam",
-      "name": "AntiVPN",
-      "url": "https://github.com/ReinfyTeam/AntiVPN"
-    },
-    {
-      "organization": "ReinfyTeam",
-      "name": "DiscordWebhookAPI",
-      "url": "https://github.com/ReinfyTeam/DiscordWebhookAPI"
-    },
-    {
-      "organization": "ReinfyTeam",
-      "name": "FakeWaterdogTransfer",
-      "url": "https://github.com/ReinfyTeam/FakeWaterdogTransfer"
-    },
-    {
-      "organization": "ReinfyTeam",
-      "name": "FancyPlayerCount",
-      "url": "https://github.com/ReinfyTeam/FancyPlayerCount"
-    },
-    {
-      "organization": "ReinfyTeam",
-      "name": "SlapBack",
-      "url": "https://github.com/ReinfyTeam/SlapBack"
-    },
-    {
-      "organization": "ReinfyTeam",
-      "name": "SlapperCooldown",
-      "url": "https://github.com/ReinfyTeam/SlapperCooldown"
-    },
-    {
-      "organization": "ReinfyTeam",
-      "name": "SlapperParticles",
-      "url": "https://github.com/ReinfyTeam/SlapperParticles"
-    },
-    {
-      "organization": "ReinfyTeam",
-      "name": "SlapperRotation",
-      "url": "https://github.com/ReinfyTeam/SlapperRotation"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "aBuyParticles",
-      "url": "https://github.com/NhanAZ-Plugins/aBuyParticles"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "Alias",
-      "url": "https://github.com/NhanAZ-Plugins/Alias"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "AntiExplosions",
-      "url": "https://github.com/NhanAZ-Plugins/AntiExplosions"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "AntiFallDamage",
-      "url": "https://github.com/NhanAZ-Plugins/AntiFallDamage"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "AntiFurry",
-      "url": "https://github.com/NhanAZ-Plugins/AntiFurry"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "AntiToolBox",
-      "url": "https://github.com/NhanAZ-Plugins/AntiToolBox"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "ArcoLife",
-      "url": "https://github.com/NhanAZ-Plugins/ArcoLife"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "AutoClearLagg",
-      "url": "https://github.com/NhanAZ-Plugins/AutoClearLagg"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "BuyFix",
-      "url": "https://github.com/NhanAZ-Plugins/BuyFix"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "CoinAPI",
-      "url": "https://github.com/NhanAZ-Plugins/CoinAPI"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "Coordinates",
-      "url": "https://github.com/NhanAZ-Plugins/Coordinates"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "CopyPasteBuildDP",
-      "url": "https://github.com/NhanAZ-Plugins/CopyPasteBuildDP"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "CustomToastExample",
-      "url": "https://github.com/NhanAZ-Plugins/CustomToastExample"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "DebugStick",
-      "url": "https://github.com/NhanAZ-Plugins/DebugStick"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "DevilMode",
-      "url": "https://github.com/NhanAZ-Plugins/DevilMode"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "Disable_TNT",
-      "url": "https://github.com/NhanAZ-Plugins/Disable_TNT"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "EffectBlock-HiroTeam",
-      "url": "https://github.com/NhanAZ-Plugins/EffectBlock-HiroTeam"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "FaceLogin",
-      "url": "https://github.com/NhanAZ-Plugins/FaceLogin"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "Farms",
-      "url": "https://github.com/NhanAZ-Plugins/Farms"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "Fly",
-      "url": "https://github.com/NhanAZ-Plugins/Fly"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "FrameKeeper",
-      "url": "https://github.com/NhanAZ-Plugins/FrameKeeper"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "GolemAgent",
-      "url": "https://github.com/NhanAZ-Plugins/GolemAgent"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "GuardianJoin",
-      "url": "https://github.com/NhanAZ-Plugins/GuardianJoin"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "HealBar",
-      "url": "https://github.com/NhanAZ-Plugins/HealBar"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "IDItem",
-      "url": "https://github.com/NhanAZ-Plugins/IDItem"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "isEvenOrOdd",
-      "url": "https://github.com/NhanAZ-Plugins/isEvenOrOdd"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "ItemDropText",
-      "url": "https://github.com/NhanAZ-Plugins/ItemDropText"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "ItemEffect",
-      "url": "https://github.com/NhanAZ-Plugins/ItemEffect"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "ItemSender",
-      "url": "https://github.com/NhanAZ-Plugins/ItemSender"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "KeepInventory",
-      "url": "https://github.com/NhanAZ-Plugins/KeepInventory"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "KeepItems",
-      "url": "https://github.com/NhanAZ-Plugins/KeepItems"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "Mask",
-      "url": "https://github.com/NhanAZ-Plugins/Mask"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "NoCraftItem",
-      "url": "https://github.com/NhanAZ-Plugins/NoCraftItem"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "OpList",
-      "url": "https://github.com/NhanAZ-Plugins/OpList"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "Particles_Shape",
-      "url": "https://github.com/NhanAZ-Plugins/Particles_Shape"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "Pets",
-      "url": "https://github.com/NhanAZ-Plugins/Pets"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "PlayerVaults",
-      "url": "https://github.com/NhanAZ-Plugins/PlayerVaults"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "PocketMine-Plugin-Template",
-      "url": "https://github.com/NhanAZ-Plugins/PocketMine-Plugin-Template"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "RedSkyBlockX",
-      "url": "https://github.com/NhanAZ-Plugins/RedSkyBlockX"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "RegionProtect",
-      "url": "https://github.com/NhanAZ-Plugins/RegionProtect"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "Sell",
-      "url": "https://github.com/NhanAZ-Plugins/Sell"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "SlapperParticle",
-      "url": "https://github.com/NhanAZ-Plugins/SlapperParticle"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "Spawner",
-      "url": "https://github.com/NhanAZ-Plugins/Spawner"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "SpawnParticles",
-      "url": "https://github.com/NhanAZ-Plugins/SpawnParticles"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "StealSkin",
-      "url": "https://github.com/NhanAZ-Plugins/StealSkin"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "TopIS",
-      "url": "https://github.com/NhanAZ-Plugins/TopIS"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "Uncensor",
-      "url": "https://github.com/NhanAZ-Plugins/Uncensor"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "Wings",
-      "url": "https://github.com/NhanAZ-Plugins/Wings"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "WorldsLoader",
-      "url": "https://github.com/NhanAZ-Plugins/WorldsLoader"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
-      "name": "XYZ",
-      "url": "https://github.com/NhanAZ-Plugins/XYZ"
-    },
-    {
-      "organization": "NhanAZ-Libraries",
-      "name": "CustomToast",
-      "url": "https://github.com/NhanAZ-Libraries/CustomToast"
-    },
-    {
-      "organization": "AxolotlBucketLabs",
-      "name": "EconomyProviderAPI",
-      "url": "https://github.com/AxolotlBucketLabs/EconomyProviderAPI"
-    },
-    {
-      "organization": "ReinfyTeam",
-      "name": "libpf",
-      "url": "https://github.com/ReinfyTeam/libpf"
-    },
-    {
-      "organization": "ReinfyTeam",
-      "name": "libpmform",
-      "url": "https://github.com/ReinfyTeam/libpmform"
-    },
-    {
-      "organization": "ReinfyTeam",
-      "name": "LibVapmPMMP",
-      "url": "https://github.com/ReinfyTeam/LibVapmPMMP"
-    },
-    {
-      "organization": "ReinfyTeam",
-      "name": "Slapper",
-      "url": "https://github.com/ReinfyTeam/Slapper"
-    },
-    {
-      "organization": "thebigcrafter",
-      "name": "Commando",
-      "url": "https://github.com/thebigcrafter/Commando"
-    },
-    {
-      "organization": "thebigcrafter",
-      "name": "Hydrogen",
-      "url": "https://github.com/thebigcrafter/Hydrogen"
-    },
-    {
-      "organization": "thebigcrafter",
-      "name": "ktpmpl-cfs",
-      "url": "https://github.com/thebigcrafter/ktpmpl-cfs"
-    },
-    {
-      "organization": "thebigcrafter",
-      "name": "pmforms",
-      "url": "https://github.com/thebigcrafter/pmforms"
-    },
-    {
-      "organization": "thebigcrafter",
-      "name": "promise",
-      "url": "https://github.com/thebigcrafter/promise"
-    },
-    {
-      "organization": "thebigcrafter",
-      "name": "TrashCan",
-      "url": "https://github.com/thebigcrafter/TrashCan"
-    },
-    {
-      "organization": "AxolotlBucketLabs",
-      "name": "Commando",
-      "url": "https://github.com/AxolotlBucketLabs/Commando"
-    },
-    {
-      "organization": "AxolotlBucketLabs",
-      "name": "Customies",
-      "url": "https://github.com/AxolotlBucketLabs/Customies"
-    },
-    {
-      "organization": "AxolotlBucketLabs",
-      "name": "FormImagesFix",
-      "url": "https://github.com/AxolotlBucketLabs/FormImagesFix"
-    },
-    {
-      "organization": "AxolotlBucketLabs",
-      "name": "libpmform",
-      "url": "https://github.com/AxolotlBucketLabs/libpmform"
-    },
-    {
-      "organization": "AxolotlBucketLabs",
-      "name": "MultiWorld",
-      "url": "https://github.com/AxolotlBucketLabs/MultiWorld"
-    },
-    {
-      "organization": "AxolotlBucketLabs",
-      "name": "NPC",
-      "url": "https://github.com/AxolotlBucketLabs/NPC"
-    },
-    {
-      "organization": "AxolotlBucketLabs",
-      "name": "ResourcePackManager",
-      "url": "https://github.com/AxolotlBucketLabs/ResourcePackManager"
-    },
-    {
-      "organization": "AxolotlBucketLabs",
-      "name": "VanillaGenerator",
-      "url": "https://github.com/AxolotlBucketLabs/VanillaGenerator"
-    },
-    {
-      "organization": "ReinfyTeam",
-      "name": "BVC-PM",
-      "url": "https://github.com/ReinfyTeam/BVC-PM"
-    },
-    {
-      "organization": "ReinfyTeam",
-      "name": "libpmcurl",
-      "url": "https://github.com/ReinfyTeam/libpmcurl"
     }
   ]
 }

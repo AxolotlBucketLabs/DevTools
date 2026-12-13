@@ -10,6 +10,39 @@
       "prepare_dependencies": false
     },
     {
+      "repository": "AxolotlBucketLabs/Commando",
+      "project": ".",
+      "roles": [
+        "virion"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "AxolotlBucketLabs/CustomAlerts",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "AxolotlBucketLabs/Customies",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "AxolotlBucketLabs/EconomyProviderAPI",
+      "project": ".",
+      "roles": [
+        "plugin",
+        "virion"
+      ],
+      "prepare_dependencies": true
+    },
+    {
       "repository": "AxolotlBucketLabs/FormAPI",
       "project": ".",
       "roles": [
@@ -17,6 +50,74 @@
         "virion"
       ],
       "prepare_dependencies": true
+    },
+    {
+      "repository": "AxolotlBucketLabs/FormImagesFix",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "AxolotlBucketLabs/GHRP",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "AxolotlBucketLabs/libpmform",
+      "project": ".",
+      "roles": [
+        "virion"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "AxolotlBucketLabs/MultiWorld",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false,
+      "virions_path": ".devtools-virions",
+      "dependencies": [
+        {
+          "type": "git",
+          "name": "Commando",
+          "repository": "AxolotlBucketLabs/Commando",
+          "ref": "e5a61ae53dca8d5aafd91bbd5ebfa5220858f922"
+        },
+        {
+          "type": "git",
+          "name": "PacketHandler",
+          "repository": "AxolotlBucketLabs/SimplePacketHandler",
+          "ref": "71e08e41c7aebae181647b26eb9bb30e4ff0a99e"
+        },
+        {
+          "type": "git",
+          "name": "libpmform",
+          "repository": "AxolotlBucketLabs/libpmform",
+          "ref": "86648c2ff09fefd0daa8a6f75c1a31d29689da6d"
+        },
+        {
+          "type": "git",
+          "name": "VanillaGenerator",
+          "repository": "AxolotlBucketLabs/VanillaGenerator",
+          "ref": "4a7a5dfe352378f44cdb4a67047a777049ad62eb"
+        }
+      ]
+    },
+    {
+      "repository": "AxolotlBucketLabs/NPC",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": true,
+      "virions_path": ".devtools-virions"
     },
     {
       "repository": "AxolotlBucketLabs/PersonaSkin",
@@ -51,9 +152,34 @@
       "prepare_dependencies": false
     },
     {
+      "repository": "AxolotlBucketLabs/ResourcePackManager",
+      "project": ".",
+      "roles": [
+        "virion"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "AxolotlBucketLabs/SimpleEconomy",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": true
+    },
+    {
       "repository": "AxolotlBucketLabs/SimplePacketHandler",
       "project": ".",
       "roles": [
+        "virion"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "AxolotlBucketLabs/VanillaGenerator",
+      "project": ".",
+      "roles": [
+        "plugin",
         "virion"
       ],
       "prepare_dependencies": false
@@ -82,15 +208,6 @@
         "virion"
       ],
       "prepare_dependencies": false
-    },
-    {
-      "repository": "AxolotlBucketLabs/EconomyProviderAPI",
-      "project": ".",
-      "roles": [
-        "plugin",
-        "virion"
-      ],
-      "prepare_dependencies": true
     },
     {
       "repository": "NhanAZ-Libraries/FrozenEffect",
@@ -359,7 +476,15 @@
       "roles": [
         "plugin"
       ],
-      "prepare_dependencies": false
+      "prepare_dependencies": false,
+      "dependencies": [
+        {
+          "type": "git",
+          "name": "ResourcePackManager",
+          "repository": "AxolotlBucketLabs/ResourcePackManager",
+          "ref": "b8e065754b92e6a98c2db7ce9a3d3182e6fce7c0"
+        }
+      ]
     },
     {
       "repository": "NhanAZ-Plugins/CustomToastExample",
@@ -586,6 +711,22 @@
       "prepare_dependencies": false
     },
     {
+      "repository": "NhanAZ-Plugins/NetherReactor",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false,
+      "dependencies": [
+        {
+          "type": "git",
+          "name": "ResourcePackManager",
+          "repository": "AxolotlBucketLabs/ResourcePackManager",
+          "ref": "b8e065754b92e6a98c2db7ce9a3d3182e6fce7c0"
+        }
+      ]
+    },
+    {
       "repository": "NhanAZ-Plugins/NoAD",
       "project": ".",
       "roles": [
@@ -682,6 +823,22 @@
       "prepare_dependencies": false
     },
     {
+      "repository": "NhanAZ-Plugins/PrismGhostBlock",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false,
+      "dependencies": [
+        {
+          "type": "git",
+          "name": "ResourcePackManager",
+          "repository": "AxolotlBucketLabs/ResourcePackManager",
+          "ref": "b8e065754b92e6a98c2db7ce9a3d3182e6fce7c0"
+        }
+      ]
+    },
+    {
       "repository": "NhanAZ-Plugins/ProfanityFilter",
       "project": ".",
       "roles": [
@@ -734,22 +891,6 @@
       "prepare_script": "tools/prepare-libbook.php"
     },
     {
-      "repository": "NhanAZ-Plugins/Sell",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": false
-    },
-    {
-      "repository": "AxolotlBucketLabs/SimpleEconomy",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": true
-    },
-    {
       "repository": "NhanAZ-Plugins/SlapperParticle",
       "project": ".",
       "roles": [
@@ -759,22 +900,6 @@
     },
     {
       "repository": "NhanAZ-Plugins/SoundAPI",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": false
-    },
-    {
-      "repository": "NhanAZ-Plugins/Spawner",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": false
-    },
-    {
-      "repository": "NhanAZ-Plugins/SpawnParticles",
       "project": ".",
       "roles": [
         "plugin"
@@ -799,14 +924,6 @@
     },
     {
       "repository": "NhanAZ-Plugins/TerrainGenerator",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": false
-    },
-    {
-      "repository": "NhanAZ-Plugins/TopIS",
       "project": ".",
       "roles": [
         "plugin"
@@ -859,6 +976,12 @@
           "name": "libRegRsp",
           "repository": "NhanAZ-Libraries/libRegRsp",
           "ref": "b38f41486a4a9fb9e4691cc8ff490b62ae34a4d4"
+        },
+        {
+          "type": "git",
+          "name": "ResourcePackManager",
+          "repository": "AxolotlBucketLabs/ResourcePackManager",
+          "ref": "b8e065754b92e6a98c2db7ce9a3d3182e6fce7c0"
         }
       ]
     },
@@ -879,20 +1002,21 @@
       "prepare_dependencies": false
     },
     {
-      "repository": "NhanAZ-Plugins/XYZ",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": false
-    },
-    {
       "repository": "ReinfyTeam/AntiVPN",
       "project": ".",
       "roles": [
         "plugin"
       ],
       "prepare_dependencies": true
+    },
+    {
+      "repository": "ReinfyTeam/BVC-PM",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false,
+      "submodules": true
     },
     {
       "repository": "ReinfyTeam/DiscordWebhookAPI",
@@ -920,6 +1044,14 @@
     },
     {
       "repository": "ReinfyTeam/libpf",
+      "project": ".",
+      "roles": [
+        "virion"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "ReinfyTeam/libpmcurl",
       "project": ".",
       "roles": [
         "virion"
@@ -984,44 +1116,12 @@
       "prepare_dependencies": false
     },
     {
-      "repository": "thebigcrafter/AdvancedPluginManager",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": true
-    },
-    {
-      "repository": "thebigcrafter/BetterConfig",
-      "project": ".",
-      "roles": [
-        "virion"
-      ],
-      "prepare_dependencies": false
-    },
-    {
-      "repository": "thebigcrafter/Commando",
-      "project": ".",
-      "roles": [
-        "virion"
-      ],
-      "prepare_dependencies": false
-    },
-    {
       "repository": "thebigcrafter/Hydrogen",
       "project": ".",
       "roles": [
         "virion"
       ],
       "prepare_dependencies": false
-    },
-    {
-      "repository": "thebigcrafter/HyperBackup",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": true
     },
     {
       "repository": "thebigcrafter/ktpmpl-cfs",
@@ -1118,181 +1218,6 @@
         "plugin"
       ],
       "prepare_dependencies": true
-    },
-    {
-      "repository": "thebigcrafter/libMCUnicodeChars",
-      "project": ".",
-      "roles": [
-        "virion"
-      ],
-      "prepare_dependencies": false
-    },
-    {
-      "repository": "thebigcrafter/LuckyPlayer",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": true
-    },
-    {
-      "repository": "thebigcrafter/oh-my-pmmp",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": true
-    },
-    {
-      "repository": "thebigcrafter/pmforms",
-      "project": ".",
-      "roles": [
-        "virion"
-      ],
-      "prepare_dependencies": false
-    },
-    {
-      "repository": "thebigcrafter/promise",
-      "project": ".",
-      "roles": [
-        "virion"
-      ],
-      "prepare_dependencies": false
-    },
-    {
-      "repository": "thebigcrafter/TrashCan",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": true,
-      "dependencies": [
-        {
-          "type": "phar",
-          "name": "InvMenu",
-          "url": "https://github.com/Muqsit/InvMenu/releases/download/4.7.4/InvMenu_dev-209.phar",
-          "filename": "InvMenu_dev-209.phar",
-          "sha256": "18281d7574c5519b0834e3afaa9be8d456a4096f76ff39d84669cf65b5bf0382"
-        }
-      ]
-    },
-    {
-      "repository": "thebigcrafter/XPShop",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": true
-    },
-    {
-      "repository": "AxolotlBucketLabs/Commando",
-      "project": ".",
-      "roles": [
-        "virion"
-      ],
-      "prepare_dependencies": false
-    },
-    {
-      "repository": "AxolotlBucketLabs/Customies",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": false
-    },
-    {
-      "repository": "AxolotlBucketLabs/FormImagesFix",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": false
-    },
-    {
-      "repository": "AxolotlBucketLabs/libpmform",
-      "project": ".",
-      "roles": [
-        "virion"
-      ],
-      "prepare_dependencies": false
-    },
-    {
-      "repository": "AxolotlBucketLabs/MultiWorld",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": false,
-      "virions_path": ".devtools-virions",
-      "dependencies": [
-        {
-          "type": "git",
-          "name": "Commando",
-          "repository": "AxolotlBucketLabs/Commando",
-          "ref": "e5a61ae53dca8d5aafd91bbd5ebfa5220858f922"
-        },
-        {
-          "type": "git",
-          "name": "PacketHandler",
-          "repository": "AxolotlBucketLabs/SimplePacketHandler",
-          "ref": "71e08e41c7aebae181647b26eb9bb30e4ff0a99e"
-        },
-        {
-          "type": "git",
-          "name": "libpmform",
-          "repository": "AxolotlBucketLabs/libpmform",
-          "ref": "86648c2ff09fefd0daa8a6f75c1a31d29689da6d"
-        },
-        {
-          "type": "git",
-          "name": "VanillaGenerator",
-          "repository": "AxolotlBucketLabs/VanillaGenerator",
-          "ref": "4a7a5dfe352378f44cdb4a67047a777049ad62eb"
-        }
-      ]
-    },
-    {
-      "repository": "AxolotlBucketLabs/NPC",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": true,
-      "virions_path": ".devtools-virions"
-    },
-    {
-      "repository": "AxolotlBucketLabs/ResourcePackManager",
-      "project": ".",
-      "roles": [
-        "virion"
-      ],
-      "prepare_dependencies": false
-    },
-    {
-      "repository": "AxolotlBucketLabs/VanillaGenerator",
-      "project": ".",
-      "roles": [
-        "plugin",
-        "virion"
-      ],
-      "prepare_dependencies": false
-    },
-    {
-      "repository": "ReinfyTeam/BVC-PM",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": false,
-      "submodules": true
-    },
-    {
-      "repository": "ReinfyTeam/libpmcurl",
-      "project": ".",
-      "roles": [
-        "virion"
-      ],
-      "prepare_dependencies": false
     }
   ]
 }
