@@ -12,10 +12,15 @@ test('ecosystem compatibility profiles produce one build for every declared role
 	const expectedRoleCount = compatibility.projects.reduce((count, project) => count + project.roles.length, 0);
 
 	assert.equal(matrix.length, expectedRoleCount);
-	assert.equal(matrix.length, 156);
+	assert.equal(compatibility.projects.length, 138);
+	assert.equal(matrix.length, 144);
 	assert.ok(matrix.some(({ repository, type, submodules }) => repository === 'NhanAZ-Plugins/AdvancedRules' && type === 'plugin' && submodules === 'true'));
 	assert.ok(matrix.some(({ repository, type, submodules }) => repository === 'NhanAZ-Plugins/Calculator' && type === 'plugin' && submodules === 'true'));
-	assert.ok(matrix.some(({ repository, type, dependencies }) => repository === 'thebigcrafter/TrashCan' && type === 'plugin' && dependencies[0]?.type === 'phar'));
+	assert.ok(matrix.some(({ repository, type }) => repository === 'AxolotlBucketLabs/CustomAlerts' && type === 'plugin'));
+	assert.ok(matrix.some(({ repository, type }) => repository === 'AxolotlBucketLabs/GHRP' && type === 'plugin'));
+	for (const repository of ['NhanAZ-Plugins/CustomJoinSound', 'NhanAZ-Plugins/VisibleBorder', 'NhanAZ-Plugins/NetherReactor', 'NhanAZ-Plugins/PrismGhostBlock']) {
+		assert.ok(matrix.some(({ repository: candidate, type, dependencies }) => candidate === repository && type === 'plugin' && dependencies.some(({ name }) => name === 'ResourcePackManager')));
+	}
 });
 
 test('ecosystem compatibility profiles reject unpinned or unsafe dependency inputs', () => {
