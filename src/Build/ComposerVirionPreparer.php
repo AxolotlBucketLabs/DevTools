@@ -23,6 +23,7 @@ use SplFileInfo;
 use function array_key_first;
 use function array_keys;
 use function array_reverse;
+use function array_values;
 use function basename;
 use function dirname;
 use function file_exists;
@@ -120,19 +121,19 @@ final class ComposerVirionPreparer
 			$scanner = new VirionClassScanner(new PhpSourceInspector());
 			foreach ($packages as $name => $package) {
 				$installedPackage = $installedByName[$name] ?? null;
-				foreach (['version', 'source', 'dist', 'autoload', 'require', 'extra'] as $field) {
+				foreach (['version', 'source', 'dist', 'autoload', 'require', 'replace', 'extra'] as $field) {
 					if (!$plan->sameMetadata($installedPackage[$field] ?? null, $package[$field] ?? null)) {
 						throw new BuildException("Installed Composer package {$name} differs from composer.lock ({$field}). Run composer install --no-dev --no-scripts --no-plugins again.");
 					}
 				}
-			$relative = ArtifactFile::COMPOSER_VENDOR_DIRECTORY . '/' . $name;
+				$relative = ArtifactFile::COMPOSER_VENDOR_DIRECTORY . '/' . $name;
 				$this->filesystem->assertNoSymbolicLinkComponents($projectRoot, $relative . '/' . ArtifactFile::COMPOSER_MANIFEST);
 				$source = $projectRoot . '/' . $relative;
 				$sourceComposer = $plan->readJson($source . '/' . ArtifactFile::COMPOSER_MANIFEST);
-				foreach (['name', 'autoload', 'require', 'extra'] as $field) {
+				foreach (['name', 'autoload', 'require', 'replace', 'extra'] as $field) {
 					$sourceMetadata = $sourceComposer[$field] ?? null;
 					$lockedMetadata = $package[$field] ?? null;
-					if (in_array($field, ['autoload', 'require', 'extra'], true)) {
+					if (in_array($field, ['autoload', 'require', 'replace', 'extra'], true)) {
 						$sourceMetadata = is_array($sourceMetadata) ? $sourceMetadata : [];
 						$lockedMetadata = is_array($lockedMetadata) ? $lockedMetadata : [];
 					}
@@ -141,17 +142,6 @@ final class ComposerVirionPreparer
 					}
 				}
 				$antigen = $plan->antigen($package);
-				$sourceRelative = Path::normalizeRelativeDirectory($plan->sourceDirectory($package));
-				$this->filesystem->assertNoSymbolicLinkComponents($source, $sourceRelative);
-				$autoload = $package['autoload'] ?? null;
-				if (is_array($autoload) && array_key_first($autoload) === 'classmap') {
-					$classmap = $autoload['classmap'];
-					if (!is_array($classmap) || array_keys($classmap) !== [0] || !is_string($classmap[0])) {
-						throw new BuildException("Composer virion {$name} requires one classmap source directory.");
-					}
-					$classmapRoot = Path::normalizeRelativeDirectory($classmap[0]);
-					$this->assertClassmapSource($source, $classmapRoot, $sourceRelative, $name);
-				}
 				if (is_dir($source . '/resources') && !$plan->excludesRootResources($package)) {
 					throw new BuildException("Composer virion {$name} has root resources/. Only resources colocated under its PSR-4 source directory retain their relative paths when bundled.");
 				}
@@ -160,22 +150,47 @@ final class ComposerVirionPreparer
 				if (file_exists($target)) {
 					throw new BuildException("Composer package name collision at {$localName}.");
 				}
-				$sourceDirectory = $sourceRelative === '' ? $source : $source . '/' . $sourceRelative;
-				$this->filesystem->copyTree($sourceDirectory, $target . '/' . ArtifactFile::SOURCE_DIRECTORY, static function (string $relative) : bool {
-					if (Path::isSensitive($relative)) {
-						throw new BuildException("Refusing sensitive package source file {$relative}.");
+				$roots = $plan->classmapRoots($package);
+				$autoload = $package['autoload'] ?? null;
+				if ($roots === null && is_array($autoload) && isset($autoload['classmap'])) {
+					$this->filesystem->assertNoSymbolicLinkComponents($source, $plan->sourceDirectory($package));
+					$mapping = $autoload['classmap'];
+					if (is_array($mapping) && is_string($mapping[0] ?? null) && !is_dir($source . '/' . $plan->sourceDirectory($package))) {
+						$roots = [Path::normalizeRelative($mapping[0])];
 					}
-					return !Path::isHiddenOrTemporary($relative);
-				});
+				}
+				if ($roots !== null) {
+					ComposerClassmap::scan($source, $roots)->stage($this->filesystem, $target . '/src', $antigen, $plan->sharedNamespace($package));
+				} else {
+					$sourceRelative = Path::normalizeRelativeDirectory($plan->sourceDirectory($package));
+					$this->filesystem->assertNoSymbolicLinkComponents($source, $sourceRelative);
+					$autoload = $package['autoload'] ?? null;
+					if (is_array($autoload) && array_key_first($autoload) === 'classmap') {
+						$classmap = $autoload['classmap'];
+						if (!is_array($classmap) || array_keys($classmap) !== [0] || !is_string($classmap[0])) {
+							throw new BuildException("Composer virion {$name} requires one classmap source directory.");
+						}
+						$classmapRoot = Path::normalizeRelativeDirectory($classmap[0]);
+						$this->assertClassmapSource($source, $classmapRoot, $sourceRelative, $name);
+					}
+					$sourceDirectory = $sourceRelative === '' ? $source : $source . '/' . $sourceRelative;
+					$this->filesystem->copyTree($sourceDirectory, $target . '/' . ArtifactFile::SOURCE_DIRECTORY, static function (string $relative) : bool {
+						if (Path::isSensitive($relative)) {
+							throw new BuildException("Refusing sensitive package source file {$relative}.");
+						}
+						return !Path::isHiddenOrTemporary($relative);
+					});
+				}
 				$autoloadShims = $this->createCoLocatedClassShims($target . '/' . ArtifactFile::SOURCE_DIRECTORY, $antigen, $name);
 				$requirements = [];
 				foreach ($plan->dependencyNames($package['require'] ?? [], $name) as $dependency) {
-					if ($dependency === 'pocketmine/pocketmine-mp' && !isset($packages[$dependency])) {
+					$dependency = $plan->implementation($dependency, $packages);
+					if ($dependency === null || $dependency === $name || isset($requirements[$dependency])) {
 						continue;
 					}
-					$requirements[] = ['name' => ComposerVirionPlan::localName($dependency), 'version' => $plan->version($packages[$dependency])];
+					$requirements[$dependency] = ['name' => ComposerVirionPlan::localName($dependency), 'version' => $plan->version($packages[$dependency])];
 				}
-				$manifest = ['name' => $localName, 'version' => $plan->version($package), 'antigen' => $antigen, 'php' => ['8.4'], 'virions' => $requirements];
+				$manifest = ['name' => $localName, 'version' => $plan->version($package), 'antigen' => $antigen, 'php' => ['8.4'], 'virions' => array_values($requirements)];
 				$platform = [];
 				foreach ($plan->object($package['require'] ?? [], $name) as $dependency => $constraint) {
 					if (!str_contains($dependency, '/') && !str_starts_with($dependency, 'composer-')) {
@@ -192,6 +207,9 @@ final class ComposerVirionPreparer
 				}
 				$metadata = ['package' => $name, 'name' => $localName, 'version' => $manifest['version'], 'composerVersion' => $package['version'], 'antigen' => $antigen, 'source' => $package['source'] ?? null, 'dist' => $package['dist'] ?? null, 'composerLockSha256' => hash_file(HashAlgorithm::SHA256, $projectRoot . '/' . ArtifactFile::COMPOSER_LOCK), 'autoloadShims' => $autoloadShims];
 				$metadata['sourceSha256'] = (new VirionSourceFingerprint())->hash($target . '/' . ArtifactFile::SOURCE_DIRECTORY);
+				if ($plan->sharedNamespace($package) !== null) {
+					$metadata['sharedSha256'] = (new VirionSourceFingerprint())->hash($target . '/shared');
+				}
 				$metadata['manifestSha256'] = hash_file(HashAlgorithm::SHA256, $target . '/' . ArtifactFile::VIRION_MANIFEST);
 				$metadata['composerPackageSha256'] = $plan->fingerprint($package);
 				$this->write($target . '/' . ArtifactFile::VIRION_PROVENANCE_METADATA, json_encode($metadata, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n");

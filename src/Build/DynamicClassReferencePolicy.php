@@ -391,6 +391,14 @@ final class DynamicClassReferencePolicy
 		return true;
 	}
 
+	/** Classmap builds rewrite static class names at their declaration and leave runtime dispatch intact. */
+	public static function allowsClassmapTarget(New_|Instanceof_|StaticCall|Expr\StaticPropertyFetch|ClassConstFetch $node) : bool
+	{
+		return $node->class instanceof Variable || $node->class instanceof ArrayDimFetch
+			|| ($node instanceof ClassConstFetch && $node->class instanceof Expr\PropertyFetch
+				&& $node->name instanceof Identifier);
+	}
+
 	public static function allowsObjectClass(Node $node) : bool
 	{
 		if (!$node instanceof ClassConstFetch

@@ -48,7 +48,7 @@ The virion workflow expects `virion.yml` and `src/`, builds a virion PHAR and up
 
 ## Explicit Composer dependency preparation
 
-If the project uses supported Composer Virion v3 packages, commit its `composer.lock` and enable the preparation input.
+If the project uses supported Composer libraries or Virion v3 packages, commit its `composer.lock` and enable the preparation input.
 
 ```yaml
     with:

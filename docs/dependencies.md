@@ -1,6 +1,6 @@
 # Dependencies and private bundled virions
 
-DevTools supports local folder and PHAR virions and an explicit, bounded import of installed Composer Virion v3 packages. Server startup and `build` never download or update dependencies. Composer remains responsible for solving its own graph and creating `composer.lock`.
+DevTools supports local folder and PHAR virions and explicit preparation of supported locked Composer libraries. Server startup and `build` never download or update dependencies. Composer remains responsible for solving its own graph and creating `composer.lock`.
 
 ## Local packages
 
@@ -26,7 +26,7 @@ When `.poggit.yml` is retained for Poggit but the reviewed Composer lock supplie
 import-poggit-libraries: false
 ```
 
-This affects only DevTools dependency selection. It leaves `.poggit.yml` untouched and still imports explicit `virions` from `devtools.yml` and `extra.devtools.virions` from Composer. The default is to import matching `.poggit.yml` libraries. An invalid value fails before building.
+This affects only DevTools dependency selection. It leaves `.poggit.yml` untouched and still imports explicit `virions` from `devtools.yml` and `extra.devtools.virions` from Composer. The default is to import matching `.poggit.yml` libraries except for root classmap builds, where you can opt in with `import-poggit-libraries: true`. An invalid value fails before building.
 
 ## Composer preparation
 
@@ -42,15 +42,30 @@ php -d phar.readonly=0 /path/to/DevTools/bin/devtools.php build --project=. --vi
 
 Preparation requires a **new destination directory**. All selected packages are staged and checked before that directory is installed. An existing destination is never overwritten. For an update, prepare into a new directory and switch `--virions` after success. With no Composer runtime dependencies, preparation returns an empty result without creating a directory. To use prepared packages in shared development loading, place the resulting package folders in the server's configured virions directory. They have ordinary `virion.yml` manifests and therefore use the existing loader.
 
-Supported Composer packages must meet the following requirements.
+For plugins that keep multiple classes in one file or use filenames such as `src/plugin.php`, declare the following root mapping in `composer.json` and commit the lockfile.
 
-- A locked semantic tag such as `1.2.3` or `v1.2.3`, or a Composer `dev-` branch locked to a full 40-character Git commit in `source.reference`. When `dist.reference` is present, it must match. The package must declare `extra.virion.spec` `3.0` or `3.1` and one `namespace-root`.
-- One PSR-4 mapping for that namespace to a single directory, or one namespace-based PSR-0 mapping to a single directory. Composer's one-element directory array is accepted, and the directory may be the package root (`""` or `"./"`). A package may instead use one classmap root, including the package root, when all PHP source is under the `namespace-root` directory inside it. Class namespace, path and case must match. When a file declares its own matching class plus other classes in the same namespace and directory, `prepare` creates a small autoload shim for each colocated class and records the mapping in its provenance. A misnamed standalone class still fails. Legacy underscore-to-directory PSR-0 class layouts are not supported.
-- Runtime package dependencies that also satisfy this contract. Composer's locked graph decides their versions. DevTools does not solve constraints or accept virtual packages or replacements as missing implementation code. The one platform exception is `pocketmine/pocketmine-mp` when the locked `axolotl-pm/pocketmine-mp` package explicitly replaces it. Axolotl-PM itself is never bundled as a virion.
+```json
+{
+    "autoload": {
+        "classmap": ["src"]
+    }
+}
+```
+
+DevTools scans the declarations without executing the source. It stages the main class at its manifest path and creates `require_once` loaders for other types in the same file. Each mapped PHP file must declare at least one class, interface, trait or enum in a single namespace. Duplicate names, including case differences, fail. This layout applies to standalone builds. Folder loading still needs the native server layout.
+
+Supported libraries meet the following requirements.
+
+- Lock a semantic tag such as `1.2.3` or `v1.2.3`, or a `dev-` branch pinned to a full 40-character Git commit in `source.reference`. A supplied `dist.reference` must match that commit.
+- Use a single named PSR-4 or namespace-based PSR-0 prefix with one directory. A one-element directory array is accepted. Virion metadata is optional for these packages. A declared `extra.virion` must use spec `3.0` or `3.1` and supply a `namespace-root`.
+- Virions can also use a PSR-4 fallback prefix with a namespace tree, or classmap directories. A single classmap with its existing namespace tree retains that layout. For a flat classmap or multiple classmap directories, DevTools relocates classes by declaration. Use these layouts for PHP classes only. Relocation changes `__DIR__` and does not relocate library data files.
+- Each runtime dependency must have a locked implementation. If a package is absent, DevTools follows one unambiguous locked `replace` entry. It never creates placeholder manifests. Axolotl-PM, its direct requirements and packages it replaces stay external. The native `ext-encoding` required by Axolotl-PM supplies the encoding polyfill API.
 - PHP platform constraints using caret versions or comparison ranges, optionally separated by `||`, `php-64bit` with `*`, and `ext-*` requirements with `*`. These are preserved in generated metadata and checked during preparation, build selection and shared loading. Composer checks `composer-runtime-api` during installation, so DevTools omits it from the generated runtime manifest. Other platform expressions fail explicitly. The generated manifest also retains DevTools' PHP 8.4 baseline. This does not override the package's stricter Composer constraint.
 - Resources colocated under the selected source directory when code relies on `__DIR__` relative paths. Their bytes and relative layout are preserved. A package whose root `resources/` belongs to the consuming plugin may explicitly set `extra.virion.exclude-root-resources: true`. Those package-root files are intentionally not imported, while source-relative resources remain supported.
 
-DevTools explicitly rejects `shared-namespace-root`, Composer `autoload.files`, multiple package source roots, classmap PHP files outside the declared namespace tree, custom vendor directories, development versions without a full Git commit, package root `resources/` without an explicit `extra.virion.exclude-root-resources: true`, and general Composer packages without supported virion metadata. Root plugin `autoload.files` and classmap entries are also rejected because Axolotl-PM does not execute Composer's bootstrap automatically. Root Composer mappings must use one directory per namespace within `src/`. Paths outside `src/` and arrays of source roots are rejected. Composer mappings do not register another runtime loader. Plugin namespace and filename layout remain governed by `plugin.yml` and `src/`.
+Composer `autoload.files`, custom vendor directories, multiple PSR directories and plugin source roots outside `src/` remain unsupported. DevTools does not register a Composer loader.
+
+A classmapped Virion can declare `extra.virion.shared-namespace-root` alongside its private namespace. DevTools verifies the prepared shared files separately and keeps those types at their public names in the plugin PHAR. This requires a plugin without `src-namespace-prefix`. Ensure all installed plugins agree on the shared API. Two incompatible definitions cannot coexist under one class name.
 
 Root mappings must also resolve each namespace to exactly the directory used by Axolotl-PM, including case. For example, with `src-namespace-prefix: MyPlugin`, `MyPlugin\\Extra\\` must map to `src/Extra/`. Mapping it to `src/extra/` or a namespace outside that plugin prefix is rejected, even though the directory lies under `src/`.
 
@@ -70,7 +85,7 @@ Source input is not modified. Symlinks in package paths or staged content are re
 
 Shared development loading registers one selected namespace and version in the server process. Objects and static state from that namespace can be shared across plugins. Incompatible requirements for that shared graph fail instead of creating hidden per-plugin loaders.
 
-A build shades the complete selected graph into the plugin's private namespace. Separate plugins can bundle separate versions, but their library types are distinct and static state is separate. Do not exchange objects of a privately bundled library as a cross-plugin API. Define that API in an intentionally external plugin dependency instead. There is no public or shared namespace contract for bundled virions.
+A build shades the private namespaces of the selected graph into the plugin's private namespace. Separate plugins can bundle separate versions, but their library types are distinct and static state is separate. Do not exchange objects of a privately bundled library as a cross-plugin API. Define that API in an intentionally external plugin dependency instead.
 
 The AST shader rewrites namespaces and supported static PHP class references. Dynamic references must satisfy the [shading rules](building.md#what-the-builder-validates). Test async worker behavior on the pinned server runtime. Ordinary PHP unit execution does not cover it.
 

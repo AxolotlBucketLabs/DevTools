@@ -186,7 +186,11 @@ final class VirionBuilder
 			return null;
 		}
 		try {
-			$this->provenance->verify($project);
+			$metadata = $this->provenance->verify($project);
+			if (isset($metadata['sharedSha256'])) {
+				$this->provenance->verifyShared($project);
+				$this->filesystem->copyTree($projectRoot . '/shared', $stage . '/shared');
+			}
 		} catch (VirionException $error) {
 			throw new BuildException($error->getMessage(), 0, $error);
 		}

@@ -9,10 +9,11 @@ use AxolotlBucketLabs\DevTools\Support\HashAlgorithm;
 use AxolotlBucketLabs\DevTools\Validation\PluginManifestReader;
 use AxolotlBucketLabs\DevTools\Virion\VirionManifestReader;
 use Phar;
+use RecursiveIteratorIterator;
 use Throwable;
-use function count;
 use function hash_file;
 use function is_file;
+use function iterator_count;
 use function realpath;
 use function str_replace;
 
@@ -64,7 +65,7 @@ final class ArtifactInspector
 		$data = [
 			'artifact' => $real,
 			'type' => $type,
-			'files' => count($phar),
+			'files' => iterator_count(new RecursiveIteratorIterator($phar)),
 		];
 		if ($hasPlugin) {
 			$manifest = $this->manifestReader->read($prefix . ArtifactFile::PLUGIN_MANIFEST);

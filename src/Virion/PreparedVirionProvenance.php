@@ -12,6 +12,7 @@ use JsonException;
 use function file_get_contents;
 use function hash_file;
 use function is_array;
+use function is_dir;
 use function is_file;
 use function is_string;
 use function json_decode;
@@ -20,6 +21,15 @@ use const JSON_THROW_ON_ERROR;
 final class PreparedVirionProvenance
 {
 	public function __construct(private readonly VirionSourceFingerprint $sourceFingerprint = new VirionSourceFingerprint()) {}
+
+	public function verifyShared(VirionProject $project) : void
+	{
+		$metadata = $this->read($project->packageRoot . '/' . ArtifactFile::VIRION_PROVENANCE_METADATA);
+		$source = $project->packageRoot . '/shared';
+		if (!is_dir($source) || ($metadata['sharedSha256'] ?? null) !== $this->sourceFingerprint->hash($source)) {
+			throw new VirionException("Missing or changed shared source for {$project->manifest->name}. Run prepare again.");
+		}
+	}
 
 	/** @return array<array-key, mixed> */
 	public function verify(VirionProject $project, ?VirionRequirement $requirement = null) : array

@@ -89,6 +89,7 @@ final class PharArchiveWriter
 		try {
 			foreach ($this->files($stage) as $relative => $absolute) {
 				if (!$zip->addFile($absolute, $relative)
+					|| !$zip->setCompressionName($relative, ZipArchive::CM_DEFLATE, 9)
 					|| !$zip->setMtimeName($relative, self::ARCHIVE_MTIME)
 					|| !$zip->setExternalAttributesName($relative, ZipArchive::OPSYS_UNIX, self::UNIX_FILE_MODE << self::UNIX_FILE_MODE_SHIFT)) {
 					throw new BuildException("Cannot add {$relative} to temporary ZIP archive.");

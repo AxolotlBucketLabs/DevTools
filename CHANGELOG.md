@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased
+## 4.2.0 - 2026-12-13
+
+### Added
+
+- Build plugins that declare a Composer classmap for `src/`. DevTools maps classes to their runtime paths and creates loaders for colocated types.
+- Bundle locked libraries with one named PSR-4 or PSR-0 mapping without requiring Virion metadata. Composer Virion classmaps can also declare a shared namespace.
+
+### Fixed
+
+- Follow locked package replacements and leave Axolotl-PM dependencies on the server.
+- Compress every PHAR payload file, including small files, and exclude internal ZIP metadata from the file count.
 
 ### Compatibility
 

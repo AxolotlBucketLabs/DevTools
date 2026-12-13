@@ -33,6 +33,7 @@ final class NamespaceReferenceGuardVisitor extends NodeVisitorAbstract
 	public function __construct(
 		private readonly array $namespaces,
 		private readonly array $shadedNamespaces = [],
+		private readonly bool $composerClassmap = false,
 	) {}
 
 	public function enterNode(Node $node) : ?Node
@@ -63,6 +64,9 @@ final class NamespaceReferenceGuardVisitor extends NodeVisitorAbstract
 		if (($node instanceof New_ || $node instanceof Instanceof_ || $node instanceof StaticCall
 			|| $node instanceof StaticPropertyFetch || $node instanceof ClassConstFetch)
 			&& $node->class instanceof Expr) {
+			if ($this->composerClassmap && DynamicClassReferencePolicy::allowsClassmapTarget($node)) {
+				return null;
+			}
 			if ($node instanceof StaticCall && DynamicClassReferencePolicy::allowsCurrentFiberSuspend($node)) {
 				return null;
 			}
@@ -84,6 +88,7 @@ final class NamespaceReferenceGuardVisitor extends NodeVisitorAbstract
 			$function = DynamicClassReferencePolicy::resolvedName($node->name);
 			foreach (DynamicClassReferencePolicy::classNameArguments($node) as $argument) {
 				if ($argument->unpack || (!$this->isStaticClassExpression($argument->value)
+					&& !($this->composerClassmap && $function === 'is_a' && ($argument->value instanceof Expr\Variable || $argument->value instanceof ClassConstFetch))
 					&& !($function === 'is_subclass_of' && DynamicClassReferencePolicy::allowsNonAutoloadingIsSubclassOfObjectOrClassArgument($node))
 					&& !($function === 'class_exists'
 						&& DynamicClassReferencePolicy::allowsAnnotated($node, $argument->value)))) {
@@ -98,6 +103,7 @@ final class NamespaceReferenceGuardVisitor extends NodeVisitorAbstract
 			$argument = DynamicClassReferencePolicy::reflectionClassNameArgument($node);
 			$class = DynamicClassReferencePolicy::resolvedName($node->class);
 			if ($argument !== null && in_array($class, ['reflectionclass', 'reflectionenum', 'reflectionmethod', 'reflectionproperty', 'reflectionclassconstant'], true)
+				&& !($this->composerClassmap && $argument->value instanceof Expr\Variable)
 				&& !DynamicClassReferencePolicy::allowsCalledClassReflection($node)
 				&& !DynamicClassReferencePolicy::allowsBoundObjectReflection($node)
 				&& !$this->isStaticClassExpression($argument->value)) {

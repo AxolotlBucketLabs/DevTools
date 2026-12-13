@@ -29,7 +29,7 @@ final class NamespaceShader
 
 	private readonly Standard $printer;
 
-	public function __construct()
+	public function __construct(private readonly bool $composerClassmap = false)
 	{
 		if (!class_exists(ParserFactory::class)) {
 			throw new BuildException('Namespace shading requires nikic/php-parser. Run composer install for DevTools.');
@@ -92,7 +92,7 @@ final class NamespaceShader
 				$traverser = new NodeTraverser();
 				$traverser->addVisitor(new ParentConnectingVisitor());
 				$traverser->addVisitor(new NameResolver(null, ['replaceNodes' => false, 'preserveOriginalNames' => true]));
-				$traverser->addVisitor(new NamespaceReferenceGuardVisitor($namespaces, $shadedNamespaces));
+				$traverser->addVisitor(new NamespaceReferenceGuardVisitor($namespaces, $shadedNamespaces, $this->composerClassmap));
 				$traverser->traverse($statements);
 			} catch (BuildException $error) {
 				throw new BuildException("Standalone validation failed for {$entry->getPathname()}: {$error->getMessage()}", 0, $error);
@@ -117,7 +117,7 @@ final class NamespaceShader
 			$traverser = new NodeTraverser();
 			$traverser->addVisitor(new ParentConnectingVisitor());
 			$traverser->addVisitor(new NameResolver(null, ['replaceNodes' => false, 'preserveOriginalNames' => true]));
-			$traverser->addVisitor(new NamespaceRewriteVisitor($replacements, $rewriteNamespaceDeclarations));
+			$traverser->addVisitor(new NamespaceRewriteVisitor($replacements, $rewriteNamespaceDeclarations, $this->composerClassmap));
 			$statements = $traverser->traverse($statements);
 			$result = $this->printer->prettyPrintFile($statements) . "\n";
 		} catch (BuildException $error) {

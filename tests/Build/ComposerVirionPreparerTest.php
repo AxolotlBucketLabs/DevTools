@@ -22,6 +22,7 @@ use function file_get_contents;
 use function file_put_contents;
 use function glob;
 use function hash_file;
+use function is_subclass_of;
 use function json_encode;
 use function ksort;
 use function md5;
@@ -39,6 +40,177 @@ use const JSON_THROW_ON_ERROR;
 
 final class ComposerVirionPreparerTest extends TestCase
 {
+	public function test_composer_classmap_relocates_entry_point_and_colocated_types_without_editing_sources() : void
+	{
+		$project = $this->project();
+		$plan = new ComposerVirionPlan();
+		$root = $plan->readJson($project . '/composer.json');
+		$root['autoload'] = ['classmap' => ['src']];
+		$this->json($project . '/composer.json', $root);
+		rename($project . '/src/Main.php', $project . '/src/plugin.php');
+		file_put_contents($project . '/src/plugin.php', "\nfinal class Extra {}\n", FILE_APPEND);
+		$before = hash_file('sha256', $project . '/src/plugin.php');
+		$destination = $this->temporaryDirectory . '/prepared';
+		(new ComposerVirionPreparer($this->filesystem))->prepare($project, $destination);
+		$result = $this->builder()->build($project, $destination, $project . '/build');
+		$phar = new Phar($result->outputPath);
+		self::assertTrue(isset($phar['src/Main.php'], $phar['src/Extra.php']));
+		self::assertFalse(isset($phar['src/plugin.php']));
+		self::assertSame($before, hash_file('sha256', $project . '/src/plugin.php'));
+		self::assertFileDoesNotExist($project . '/src/Main.php');
+	}
+
+	public function test_every_payload_entry_uses_deflate_including_small_files() : void
+	{
+		$project = $this->project();
+		file_put_contents($project . '/resources/tiny.txt', 'x');
+		$destination = $this->temporaryDirectory . '/prepared';
+		(new ComposerVirionPreparer($this->filesystem))->prepare($project, $destination);
+		$built = $this->builder()->build($project, $destination, $project . '/build');
+		$phar = new Phar($built->outputPath);
+		[$reader] = $this->validationServices();
+		self::assertSame($built->fileCount, (new \AxolotlBucketLabs\DevTools\Build\ArtifactInspector($reader))->inspect($built->outputPath)['files']);
+		foreach (new \RecursiveIteratorIterator($phar) as $file) {
+			self::assertInstanceOf(\PharFileInfo::class, $file);
+			self::assertTrue($file->isCompressed(Phar::GZ), $file->getFilename());
+		}
+		self::assertSame('x', $phar['resources/tiny.txt']->getContent());
+	}
+
+	public function test_plain_psr4_dependency_is_shaded_without_virion_metadata() : void
+	{
+		$project = $this->project();
+		$plan = new ComposerVirionPlan();
+		$package = $plan->readJson($project . '/vendor/example/a/composer.json');
+		unset($package['extra']);
+		$this->replaceFixturePackage($project, 0, $package);
+		$destination = $this->temporaryDirectory . '/prepared';
+		(new ComposerVirionPreparer($this->filesystem))->prepare($project, $destination);
+		$result = $this->builder()->build($project, $destination, $project . '/build');
+		self::assertArrayHasKey('Example\\LibraryA', $result->shadedVirions);
+		$phar = new Phar($result->outputPath);
+		self::assertStringContainsString($result->shadedVirions['Example\\LibraryA'], $phar['src/Main.php']->getContent());
+	}
+
+	public function test_classmap_preserves_shared_types_and_rejects_changed_shared_source() : void
+	{
+		$project = $this->project(['classmap' => ['lib', 'shared']]);
+		$manifest = file_get_contents($project . '/plugin.yml');
+		self::assertIsString($manifest);
+		file_put_contents($project . '/plugin.yml', str_replace(['src-namespace-prefix: Fixture\\Build', 'BuildFixture'], ['', 'SharedFixture'], $manifest));
+		$plan = new ComposerVirionPlan();
+		$root = $plan->readJson($project . '/composer.json');
+		$root['autoload'] = ['classmap' => ['src']];
+		$this->json($project . '/composer.json', $root);
+		file_put_contents($project . '/.poggit.yml', "projects:\n  SharedFixture:\n    libs: [Other/Unused]\n");
+		$package = $plan->readJson($project . '/vendor/example/a/composer.json');
+		$package['extra'] = ['virion' => ['spec' => '3.1', 'namespace-root' => 'Example\\LibraryA', 'shared-namespace-root' => 'Shared\\Contract']];
+		$this->replaceFixturePackage($project, 0, $package);
+		$this->filesystem->ensureDirectory($project . '/vendor/example/a/lib');
+		$this->filesystem->ensureDirectory($project . '/vendor/example/a/shared');
+		file_put_contents($project . '/vendor/example/a/lib/service.php', '<?php namespace Example\LibraryA; final class Greeting implements \Shared\Contract\Provider { public static function make(): object { $class = Item::class; return new $class(); } } final class Item {}');
+		file_put_contents($project . '/vendor/example/a/shared/contracts.php', '<?php namespace Shared\Contract; interface Provider {}');
+		$destination = $this->temporaryDirectory . '/prepared';
+		(new ComposerVirionPreparer($this->filesystem))->prepare($project, $destination);
+		$result = $this->builder()->build($project, $destination, $project . '/build');
+		$path = 'phar://' . str_replace('\\', '/', $result->outputPath) . '/src/';
+		$namespace = $result->shadedVirions['Example\\LibraryA'];
+		$private = str_replace('\\', '/', $namespace);
+		require_once $path . 'Shared/Contract/Provider.php';
+		require_once $path . $private . '/Item.php';
+		$greeting = $namespace . '\\Greeting';
+		self::assertTrue(is_subclass_of($greeting, 'Shared\\Contract\\Provider'));
+		$factory = [$greeting, 'make'];
+		self::assertIsCallable($factory);
+		$item = $factory();
+		self::assertIsObject($item);
+		self::assertSame($namespace . '\\Item', $item::class);
+		$hash = hash_file('sha256', $result->outputPath);
+		file_put_contents($destination . '/example.a/shared/Provider.php', '// changed', FILE_APPEND);
+		try {
+			$this->builder()->build($project, $destination, $project . '/build', true);
+			self::fail('Changed shared source was packaged.');
+		} catch (\RuntimeException $error) {
+			self::assertStringContainsString('changed shared source', $error->getMessage());
+		}
+		self::assertSame($hash, hash_file('sha256', $result->outputPath));
+	}
+
+	public function test_root_classmap_rejects_extra_directories_and_requires_a_lock_even_without_libraries() : void
+	{
+		$project = $this->copyFixture('BuildPlugin');
+		$plan = new ComposerVirionPlan();
+		$this->json($project . '/composer.json', ['autoload' => ['classmap' => ['src', 'tools']]]);
+		try {
+			$plan->packages($project);
+			self::fail('Unexpected root classmap directory was accepted.');
+		} catch (BuildException $error) {
+			self::assertStringContainsString('only the src/', $error->getMessage());
+		}
+		$this->json($project . '/composer.json', ['autoload' => ['classmap' => ['src']]]);
+		$this->expectException(BuildException::class);
+		$this->expectExceptionMessage('composer.lock');
+		$plan->packages($project);
+	}
+
+	public function test_ambiguous_replacements_fail_before_preparation() : void
+	{
+		$project = $this->project();
+		$plan = new ComposerVirionPlan();
+		$lock = $plan->readJson($project . '/composer.lock');
+		$lock['packages'] = [
+			['name' => 'first/replacement', 'replace' => ['example/a' => '*']],
+			['name' => 'second/replacement', 'replace' => ['example/a' => '*']],
+		];
+		$this->json($project . '/composer.lock', $lock);
+		$this->expectException(BuildException::class);
+		$this->expectExceptionMessage('Multiple locked packages replace example/a');
+		$plan->packages($project);
+	}
+
+	public function test_classmap_rejects_duplicate_declarations_before_output() : void
+	{
+		$project = $this->project();
+		$root = (new ComposerVirionPlan())->readJson($project . '/composer.json');
+		$root['autoload'] = ['classmap' => ['src/']];
+		$this->json($project . '/composer.json', $root);
+		file_put_contents($project . '/src/duplicate.php', '<?php namespace Fixture\Build; class MAIN {}');
+		$this->expectException(BuildException::class);
+		$this->expectExceptionMessage('Duplicate classmap declaration');
+		$this->builder()->build($project, $this->temporaryDirectory . '/prepared', $project . '/build');
+	}
+
+	public function test_replacement_uses_the_locked_implementation_without_creating_vendor_stubs() : void
+	{
+		$project = $this->project();
+		$plan = new ComposerVirionPlan();
+		$a = $plan->readJson($project . '/vendor/example/a/composer.json');
+		$a['require'] = ['other/contract' => '^1.0'];
+		$this->replaceFixturePackage($project, 0, $a);
+		$b = $plan->readJson($project . '/vendor/example/b/composer.json');
+		$b['replace'] = ['other/contract' => 'self.version'];
+		$this->replaceFixturePackage($project, 1, $b);
+		$destination = $this->temporaryDirectory . '/prepared';
+		(new ComposerVirionPreparer($this->filesystem))->prepare($project, $destination);
+		self::assertDirectoryDoesNotExist($project . '/vendor/other');
+		$result = $this->builder()->build($project, $destination, $project . '/build');
+		self::assertArrayHasKey('Example\\LibraryB', $result->shadedVirions);
+	}
+
+	/** @param array<string, mixed> $package */
+	private function replaceFixturePackage(string $project, int $index, array $package) : void
+	{
+		$lock = (new ComposerVirionPlan())->readJson($project . '/composer.lock');
+		$packages = $lock['packages'];
+		self::assertIsArray($packages);
+		$packages[$index] = $package;
+		$lock['packages'] = $packages;
+		$this->json($project . '/composer.lock', $lock);
+		$this->json($project . '/vendor/composer/installed.json', ['packages' => $packages]);
+		self::assertIsString($package['name']);
+		$this->json($project . '/vendor/' . $package['name'] . '/composer.json', $package);
+	}
+
 	public function test_locked_transitive_packages_build_without_redeclaring_dependencies() : void
 	{
 		$project = $this->project();

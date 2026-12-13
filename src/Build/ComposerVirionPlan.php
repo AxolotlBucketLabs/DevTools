@@ -17,6 +17,7 @@ use function array_diff;
 use function array_flip;
 use function array_intersect_key;
 use function array_is_list;
+use function array_key_exists;
 use function array_key_first;
 use function array_keys;
 use function array_push;
@@ -47,7 +48,18 @@ use const SORT_STRING;
 
 final class ComposerVirionPlan
 {
+	private const PACKAGE_NAME_PATTERN = '~^[a-z0-9][a-z0-9_.-]*/[a-z0-9][a-z0-9_.-]*$~D';
 	private const GIT_COMMIT_REFERENCE_LENGTH = 40;
+
+	public function usesClassmap(string $projectRoot) : bool
+	{
+		$path = $projectRoot . '/' . ArtifactFile::COMPOSER_MANIFEST;
+		if (!is_file($path) || Filesystem::isLink($projectRoot)) {
+			return false;
+		}
+		$autoload = $this->readJson($path)['autoload'] ?? [];
+		return is_array($autoload) && isset($autoload['classmap']);
+	}
 
 	/** @return array<string, array<string, mixed>> */
 	public function packages(string $projectRoot) : array
@@ -61,8 +73,16 @@ final class ComposerVirionPlan
 		}
 		$composer = $this->readJson($path);
 		$rootAutoload = $composer['autoload'] ?? [];
+		$classmap = is_array($rootAutoload) && isset($rootAutoload['classmap']);
+		if ($classmap) {
+			$paths = $rootAutoload['classmap'];
+			if (count($rootAutoload) !== 1 || !is_array($paths) || array_keys($paths) !== [0] || !is_string($paths[0]) || Path::normalizeRelative($paths[0]) !== 'src') {
+				throw new BuildException('Root Composer classmap must declare only the src/ directory.');
+			}
+			$rootAutoload = [];
+		}
 		if (!is_array($rootAutoload) || array_diff(array_keys($rootAutoload), ['psr-4', 'psr-0']) !== []) {
-			throw new BuildException('Root Composer autoload.files, classmap and other runtime bootstrap modes are unsupported. Axolotl-PM loads plugin classes from plugin.yml and src/.');
+			throw new BuildException('Root Composer autoload.files and other runtime bootstrap modes are unsupported. Axolotl-PM loads plugin classes from plugin.yml and src/.');
 		}
 		$sourcePrefix = $rootAutoload === [] ? '' : (new PluginManifestReader(new YamlReader()))->read($projectRoot . '/' . ArtifactFile::PLUGIN_MANIFEST)->description->getSrcNamespacePrefix();
 		$sourcePrefix = trim($sourcePrefix, '\\');
@@ -94,7 +114,7 @@ final class ComposerVirionPlan
 			}
 		}
 		$roots = $this->dependencyNames($composer['require'] ?? [], $path);
-		if ($roots === []) {
+		if ($roots === [] && !$classmap) {
 			return [];
 		}
 		$lockPath = $projectRoot . '/' . ArtifactFile::COMPOSER_LOCK;
@@ -126,45 +146,72 @@ final class ComposerVirionPlan
 			if (!is_string($package['name'] ?? null)) {
 				throw new BuildException("Invalid runtime package in {$lockPath}.");
 			}
-			$locked[$package['name']] = $package;
+			$name = $package['name'];
+			if (preg_match(self::PACKAGE_NAME_PATTERN, $name) !== 1) {
+				throw new BuildException("Invalid locked package {$name}.");
+			}
+			if (isset($locked[$name])) {
+				throw new BuildException("Duplicate locked package {$name}.");
+			}
+			$locked[$name] = $package;
 		}
+		$server = $locked['axolotl-pm/pocketmine-mp'] ?? [];
+		$serverReplaces = $this->object($server['replace'] ?? [], 'Axolotl-PM replacements');
+		$serverRequires = $this->object($server['require'] ?? [], 'Axolotl-PM requirements');
 		$result = [];
 		$pending = $roots;
 		while ($pending !== []) {
 			$name = array_shift($pending);
+			if (!isset($locked[$name]) && isset($serverReplaces[$name])) {
+				continue;
+			}
+			$requested = $name;
+			$name = $this->implementation($name, $locked);
+			if ($name === null) {
+				throw new BuildException("Runtime dependency {$requested} is absent from composer.lock packages. Run Composer install or update explicitly. Development and virtual packages are not bundled.");
+			}
 			if (isset($result[$name])) {
 				continue;
 			}
-			if ($name === 'pocketmine/pocketmine-mp') {
-				$server = $locked['axolotl-pm/pocketmine-mp'] ?? null;
-				$replacements = is_array($server) ? ($server['replace'] ?? null) : null;
-				if (is_array($replacements) && isset($replacements[$name])) {
-					continue;
-				}
-			}
-			$package = $locked[$name] ?? null;
-			if ($package === null) {
-				throw new BuildException("Runtime dependency {$name} is absent from composer.lock packages. Run Composer install or update explicitly. Packages in require-dev, virtual packages and replacements are not bundled.");
+			$package = $locked[$name];
+			if (isset($serverRequires[$name]) || ($name === 'pocketmine/ext-encoding-polyfill' && isset($serverRequires['ext-encoding']))) {
+				continue;
 			}
 			$extra = $package['extra'] ?? null;
 			$virion = is_array($extra) ? ($extra['virion'] ?? null) : null;
-			if (!is_array($virion) || !in_array($virion['spec'] ?? null, ['3.0', '3.1'], true)) {
-				throw new BuildException("Composer runtime dependency {$name} must declare extra.virion.spec 3.0 or 3.1. General Composer packages are not automatically bundled.");
+			if ($virion !== null && (!is_array($virion) || !in_array($virion['spec'] ?? null, ['3.0', '3.1'], true))) {
+				throw new BuildException("Composer runtime dependency {$name} has an unsupported extra.virion.spec.");
 			}
-			if (isset($virion['shared-namespace-root'])) {
-				throw new BuildException("Composer virion {$name} uses shared-namespace-root, which cannot be bundled as a private dependency. Remove shared public types or keep using a tool supporting that contract.");
+			$this->antigen($package);
+			if ($this->classmapRoots($package) === null) {
+				$this->sourceDirectory($package);
 			}
-			$antigen = $virion['namespace-root'] ?? null;
-			if (!is_string($antigen) || preg_match('/^(?:[A-Za-z_][A-Za-z0-9_]*\\\\)*[A-Za-z_][A-Za-z0-9_]*$/D', $antigen) !== 1) {
-				throw new BuildException("Composer virion {$name} has an invalid extra.virion.namespace-root.");
-			}
-			$this->sourceDirectory($package);
 			$this->version($package);
 			$result[$name] = $package;
 			array_push($pending, ...$this->dependencyNames($package['require'] ?? [], $name));
 		}
 		ksort($result, SORT_STRING);
 		return $result;
+	}
+
+	/** @param array<string, array<string, mixed>> $packages */
+	public function implementation(string $name, array $packages) : ?string
+	{
+		if (isset($packages[$name])) {
+			return $name;
+		}
+		$implementation = null;
+		foreach ($packages as $candidate => $package) {
+			$replace = $package['replace'] ?? [];
+			if (!is_array($replace) || !is_string($replace[$name] ?? null)) {
+				continue;
+			}
+			if ($implementation !== null) {
+				throw new BuildException("Multiple locked packages replace {$name}. Resolve the ambiguity before building.");
+			}
+			$implementation = $candidate;
+		}
+		return $implementation;
 	}
 
 	/** @return list<VirionRequirement> */
@@ -190,7 +237,7 @@ final class ComposerVirionPlan
 	/** @param array<string, mixed> $package */
 	public function fingerprint(array $package) : string
 	{
-		$metadata = array_intersect_key($package, array_flip(['name', 'version', 'source', 'dist', 'autoload', 'require', 'extra']));
+		$metadata = array_intersect_key($package, array_flip(['name', 'version', 'source', 'dist', 'autoload', 'require', 'replace', 'extra']));
 		return hash(HashAlgorithm::SHA256, json_encode($this->canonical($metadata), JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
 	}
 
@@ -240,20 +287,63 @@ final class ComposerVirionPlan
 	/** @param array<string, mixed> $package */
 	public function antigen(array $package) : string
 	{
-		$extra = $this->object($package['extra'] ?? null, 'Composer package extra');
-		$virion = $this->object($extra['virion'] ?? null, 'Composer package extra.virion');
-		$antigen = $virion['namespace-root'] ?? null;
-		if (!is_string($antigen)) {
-			throw new BuildException('Missing Composer virion namespace-root.');
+		$extra = $this->object($package['extra'] ?? [], 'Composer package extra');
+		if (array_key_exists('virion', $extra)) {
+			$virion = $this->object($extra['virion'], 'Composer package extra.virion');
+			$antigen = $virion['namespace-root'] ?? null;
+		} else {
+			$autoload = $this->object($package['autoload'] ?? [], 'Composer package autoload');
+			$mapping = $this->object($autoload['psr-4'] ?? $autoload['psr-0'] ?? [], 'Composer namespace mapping');
+			$antigen = rtrim(array_key_first($mapping) ?? '', '\\');
 		}
-		return $antigen;
+		return $this->namespaceRoot($antigen);
+	}
+
+	private function namespaceRoot(mixed $value) : string
+	{
+		if (!is_string($value) || preg_match('/^(?:[A-Za-z_][A-Za-z0-9_]*\\\\)*[A-Za-z_][A-Za-z0-9_]*$/D', $value) !== 1) {
+			throw new BuildException('Composer packages need a namespace-root or one named PSR-4 or PSR-0 namespace.');
+		}
+		return $value;
+	}
+
+	/** @param array<string, mixed> $package */
+	public function sharedNamespace(array $package) : ?string
+	{
+		$extra = $this->object($package['extra'] ?? [], 'Composer package extra');
+		$virion = $this->object($extra['virion'] ?? [], 'Composer package extra.virion');
+		return isset($virion['shared-namespace-root']) ? $this->namespaceRoot($virion['shared-namespace-root']) : null;
+	}
+
+	/**
+	 * @param array<string, mixed> $package
+	 * @return list<string>|null
+	 */
+	public function classmapRoots(array $package) : ?array
+	{
+		$autoload = $this->object($package['autoload'] ?? [], 'Composer package autoload');
+		$paths = $autoload['classmap'] ?? null;
+		if ($this->sharedNamespace($package) === null && (!is_array($paths) || count($paths) <= 1)) {
+			return null;
+		}
+		if (count($autoload) !== 1 || !is_array($paths) || !array_is_list($paths) || $paths === []) {
+			throw new BuildException('A shared namespace requires explicit classmap directories.');
+		}
+		$roots = [];
+		foreach ($paths as $path) {
+			if (!is_string($path)) {
+				throw new BuildException('Expected a Composer classmap directory.');
+			}
+			$roots[] = Path::normalizeRelative($path);
+		}
+		return $roots;
 	}
 
 	/** @param array<string, mixed> $package */
 	public function excludesRootResources(array $package) : bool
 	{
-		$extra = $this->object($package['extra'] ?? null, 'Composer package extra');
-		$virion = $this->object($extra['virion'] ?? null, 'Composer package extra.virion');
+		$extra = $this->object($package['extra'] ?? [], 'Composer package extra');
+		$virion = $this->object($extra['virion'] ?? [], 'Composer package extra.virion');
 		$value = $virion['exclude-root-resources'] ?? false;
 		if (!is_bool($value)) {
 			$name = is_string($package['name'] ?? null) ? $package['name'] : 'unknown';
@@ -280,6 +370,10 @@ final class ComposerVirionPlan
 		}
 		if (!in_array($kind, ['psr-4', 'psr-0'], true)) {
 			throw new BuildException("Composer virion {$antigen} requires one PSR-4, namespace-based PSR-0, or classmap mapping. files and multiple roots are unsupported.");
+		}
+		if ($kind === 'psr-4' && is_array($mapping) && array_keys($mapping) === ['']) {
+			$kind = 'psr-0';
+			$mapping = [$antigen . '\\' => $mapping['']];
 		}
 		if (!is_array($mapping)
 			|| array_keys($mapping) !== [$antigen . '\\']) {
@@ -332,7 +426,7 @@ final class ComposerVirionPlan
 				|| $name === 'axolotl-pm/pocketmine-mp') {
 				continue;
 			}
-			if (preg_match('~^[a-z0-9_.-]+/[a-z0-9_.-]+$~D', $name) !== 1) {
+			if (preg_match(self::PACKAGE_NAME_PATTERN, $name) !== 1) {
 				throw new BuildException("Invalid Composer package name {$name} in {$source}.");
 			}
 			$names[] = $name;

@@ -41,7 +41,7 @@ final class BuildConfigResolver
 		$virions = [];
 		/** @var array<string, string> $includePaths */
 		$includePaths = [];
-		$importPoggitLibraries = true;
+		$importPoggitLibraries = !(new ComposerVirionPlan())->usesClassmap($projectRoot);
 
 		$localPath = $projectRoot . DIRECTORY_SEPARATOR . ArtifactFile::DEVTOOLS_CONFIG;
 		if (is_file($localPath)) {

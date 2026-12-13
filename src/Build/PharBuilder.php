@@ -16,14 +16,17 @@ use AxolotlBucketLabs\DevTools\Support\Translator;
 use AxolotlBucketLabs\DevTools\Validation\PluginManifest;
 use AxolotlBucketLabs\DevTools\Validation\PluginManifestReader;
 use AxolotlBucketLabs\DevTools\Validation\PluginProjectValidator;
+use AxolotlBucketLabs\DevTools\Virion\PreparedVirionProvenance;
 use AxolotlBucketLabs\DevTools\Virion\VirionClassScanner;
 use AxolotlBucketLabs\DevTools\Virion\VirionProject;
+use AxolotlBucketLabs\DevTools\Virion\VirionRequirement;
 use FilesystemIterator;
 use Phar;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use SplFileInfo;
 use Throwable;
+use function array_all;
 use function array_map;
 use function array_merge;
 use function count;
@@ -39,6 +42,7 @@ use function pathinfo;
 use function preg_match;
 use function preg_replace;
 use function realpath;
+use function str_ends_with;
 use function str_replace;
 use function str_starts_with;
 use function strlen;
@@ -87,7 +91,8 @@ final class PharBuilder
 		?string $outputName = null,
 	) : BuildResult {
 		$this->debug?->debugTranslated(TranslationKeys::DEBUG_BUILD_PLUGIN_STARTED, ['project' => $projectRoot]);
-		$validation = $this->validator->validate($projectRoot);
+		$classmap = ComposerClassmap::plugin($projectRoot);
+		$validation = $this->validator->validate($projectRoot, $classmap?->classes);
 		if ($validation->hasErrors()) {
 			$messages = [];
 			foreach ($validation->issues() as $issue) {
@@ -161,14 +166,17 @@ final class PharBuilder
 		$result = null;
 		$failure = null;
 		try {
-			$this->stagePlugin($projectRoot, $stage, $config, $realOutput);
+			$this->stagePlugin($projectRoot, $stage, $config, $realOutput, $classmap, $manifest);
 			$this->assertPluginDeclarationsDoNotOverlapVirions($manifest, $virions, $stage);
-			$this->namespaceShader->shadeDirectory($stage, $shaded, false);
+			$composerOnly = $classmap !== null && $virions !== [] && array_all($config->virions, static fn(VirionRequirement $requirement) : bool => $requirement->composerPackageSha256 !== null);
+			$shader = $composerOnly ? new NamespaceShader(true) : $this->namespaceShader;
+			$shader->shadeDirectory($stage, $shaded, false);
+			$this->stageSharedNamespaces($projectRoot, $manifest, $virions, $stage, $shader, $shaded);
 			$virionDirectories = $this->stageVirions($virions, $manifest, $stage, $shaded);
 			foreach ($virionDirectories as $virionDirectory) {
-				$this->namespaceShader->shadeDirectory($virionDirectory, $shaded);
+				$shader->shadeDirectory($virionDirectory, $shaded);
 			}
-			$this->namespaceShader->assertNoNamespaceReferences($stage, $forbiddenStandaloneNamespaces, $shaded);
+			$shader->assertNoNamespaceReferences($stage, $forbiddenStandaloneNamespaces, $shaded);
 			$this->filesystem->assertPortableTree($stage);
 			$fileCount = $this->countFiles($stage);
 			$this->debug?->debugTranslated(TranslationKeys::DEBUG_BUILD_PLUGIN_STAGED, ['count' => $fileCount, 'name' => $manifest->description->getName()]);
@@ -210,7 +218,7 @@ final class PharBuilder
 		return $result;
 	}
 
-	private function stagePlugin(string $projectRoot, string $stage, BuildConfig $config, string $realOutput) : void
+	private function stagePlugin(string $projectRoot, string $stage, BuildConfig $config, string $realOutput, ?ComposerClassmap $classmap, PluginManifest $manifest) : void
 	{
 		$this->filesystem->copyFile(
 			$projectRoot . DIRECTORY_SEPARATOR . ArtifactFile::PLUGIN_MANIFEST,
@@ -220,8 +228,10 @@ final class PharBuilder
 		$this->filesystem->copyTree(
 			$source,
 			$stage . DIRECTORY_SEPARATOR . ArtifactFile::SOURCE_DIRECTORY,
-			static fn(string $relative) : bool => !Path::isHiddenOrTemporary($relative),
+			static fn(string $relative) : bool => !Path::isHiddenOrTemporary($relative)
+				&& ($classmap === null || !str_ends_with(strtolower($relative), '.php')),
 		);
+		$classmap?->stage($this->filesystem, $stage . '/src', trim($manifest->description->getSrcNamespacePrefix(), '\\'), main: $manifest->description->getMain());
 
 		$resources = $projectRoot . DIRECTORY_SEPARATOR . 'resources';
 		if (is_dir($resources)) {
@@ -394,6 +404,44 @@ final class PharBuilder
 		$digest = substr(hash(HashAlgorithm::SHA256, strtolower($plugin->description->getName() . self::PRIVATE_NAMESPACE_SEPARATOR . $virion->manifest->name . self::PRIVATE_NAMESPACE_SEPARATOR . $virion->manifest->antigen)), 0, self::PRIVATE_NAMESPACE_HASH_LENGTH);
 
 		return $base . '\\_DevTools\\' . $name . '_' . $digest;
+	}
+
+	/**
+	 * @param list<VirionProject>   $virions
+	 * @param array<string, string> $shaded
+	 */
+	private function stageSharedNamespaces(string $root, PluginManifest $plugin, array $virions, string $stage, NamespaceShader $shader, array $shaded) : void
+	{
+		$plan = new ComposerVirionPlan();
+		$shared = [];
+		foreach ($plan->packages($root) as $name => $package) {
+			$shared[strtolower(ComposerVirionPlan::localName($name))] = $plan->sharedNamespace($package);
+		}
+		foreach ($virions as $virion) {
+			$namespace = $shared[strtolower($virion->manifest->name)] ?? null;
+			if ($namespace === null) {
+				continue;
+			}
+			if ($plugin->description->getSrcNamespacePrefix() !== '') {
+				throw new BuildException("Shared namespace {$namespace} requires a plugin without src-namespace-prefix.");
+			}
+			foreach ($shaded as $original => $replacement) {
+				if ($this->isNamespaceMember($namespace, $replacement) || $this->isNamespaceMember($replacement, $namespace)) {
+					throw new BuildException("Shared namespace {$namespace} overlaps shaded output {$replacement}.");
+				}
+				if ($this->isNamespaceMember($namespace, $original) || $this->isNamespaceMember($original, $namespace)) {
+					throw new BuildException("Shared namespace {$namespace} overlaps private namespace {$original}.");
+				}
+			}
+			$source = $virion->packageRoot . '/shared';
+			$target = $stage . '/src/' . Path::normalizeRelative(str_replace('\\', '/', $namespace));
+			if (file_exists($target)) {
+				throw new BuildException("Shared namespace {$namespace} collides with existing plugin source.");
+			}
+			(new PreparedVirionProvenance())->verifyShared($virion);
+			$this->filesystem->copyTree($source, $target);
+			$shader->shadeDirectory($target, $shaded, false);
+		}
 	}
 
 	private function stageVirionResources(VirionProject $virion, string $stage) : void

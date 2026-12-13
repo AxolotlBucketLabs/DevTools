@@ -9,7 +9,7 @@ DevTools supports Axolotl-PM. The table below maps common workflows to the suppo
 | DEVirion shared development libraries | Local folder and PHAR virions, compatible transitive selection and shared class loading | No downloads or source namespace isolation. Incompatible shared requirements fail |
 | pmmp-plugin-actions builds | Composite or reusable workflow using the same CLI, with optional PHPStan and preparation | PHP setup uses a pinned Axolotl-PM helper |
 | pmmp-plugin-actions releases and nightlies | Publish checked artifact bytes with exact tag matching and prerelease handling | Nightlies use immutable commit tags rather than a moving release URL |
-| Pharynx Composer Virion v3 builds | Prepare supported installed, locked virions and build with private shading | Restricted autoload, namespace, resource and platform layouts. No general Composer bundling or shared namespace contract |
+| Pharynx Composer builds | Commit `composer.lock`, prepare locked libraries and build the plugin PHAR. A root classmap can point to `src/`. | Review [autoload layouts and shared namespaces](dependencies.md#composer-preparation). Test dynamic dispatch and resource paths on the target server. |
 
 Read [dependency support](dependencies.md), [CLI usage](cli.md) and [GitHub workflows](github-actions.md) before changing a project. Successful source loading does not prove that a built PHAR is standalone.
 

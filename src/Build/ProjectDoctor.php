@@ -22,7 +22,7 @@ final class ProjectDoctor
 	/** The explicit manifest path preserves the caller's path spelling in diagnostics. */
 	public function check(string $project, string $virionsDirectory, ?string $manifestPath = null) : ProjectCheckResult
 	{
-		$validation = $this->validator->validate($project);
+		$validation = $this->validator->validate($project, ComposerClassmap::plugin($project)?->classes);
 		if ($validation->hasErrors()) {
 			return new ProjectCheckResult($validation);
 		}

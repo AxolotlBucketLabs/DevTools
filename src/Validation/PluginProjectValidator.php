@@ -24,6 +24,7 @@ use function str_replace;
 use function str_starts_with;
 use function strlen;
 use function strtolower;
+use function substr;
 use function trim;
 use const DIRECTORY_SEPARATOR;
 
@@ -34,7 +35,8 @@ final class PluginProjectValidator
 		private readonly PhpSourceInspector $sourceInspector,
 	) {}
 
-	public function validate(string $projectRoot) : ValidationResult
+	/** @param array<string, string>|null $classmap Only standalone builds can relocate classes. */
+	public function validate(string $projectRoot, ?array $classmap = null) : ValidationResult
 	{
 		$result = new ValidationResult();
 		if (!is_dir($projectRoot)) {
@@ -115,6 +117,13 @@ final class PluginProjectValidator
 			return $result;
 		}
 
+		if ($classmap !== null) {
+			if (!isset($classmap[$main])) {
+				$result->error('plugin.main_missing', "Cannot find main class {$main} in the Composer classmap.", $src, 'Declare the main class under src/.');
+				return $result;
+			}
+			$relative = str_replace('\\', '/', substr($classmap[$main], strlen($src) + 1));
+		}
 		$expected = $src . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relative);
 		$linkedComponent = $this->linkedPathComponent($src, $relative);
 		if ($linkedComponent !== null) {
