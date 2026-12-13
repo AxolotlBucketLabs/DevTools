@@ -34,8 +34,8 @@
     ]
   },
   "devtools": {
-    "stable_version": "v4.1.3",
-    "stable_commit": "ced366aefd00f3023100319bb69bc1d650a91ccc",
+    "stable_version": "v4.2.0",
+    "stable_commit": "b5331500e965ece802a81a066045340b625ac41b",
     "reference_policy": "Use the maintained major channel for compatible updates or @latest to follow stable releases across major versions. Exact release tags and commit pins are also supported. This inventory records the current stable release, not each project's selected pin."
   },
   "summary": {
