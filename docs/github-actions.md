@@ -101,7 +101,7 @@ The composite action installs its own locked tool dependencies with scripts and 
 | `sha256` | output | - | SHA-256 of the exact PHAR. |
 | `metadata` | output | - | Absolute path to the CLI JSON build result. |
 
-The reusable build workflow adds `php-version`, `pm-version-major`, `artifact-name`, `axolotl-ref`, and `phpstan-server` inputs. Set `axolotl-ref` to an Axolotl-PM Git ref before PHPStan. Use the verified release tag `5.52.0` for ordinary analysis, or its full commit SHA `c74f799cf1bea81e1aadd875a3f87691d438f7a0` when strict reproducibility is required. Keep the server source ref independent of the tested runtime version. The workflow exports `plugin-name`, `plugin-version`, `sha256`, `artifact-name`, and immutable `artifact-id`. Local artifact paths are only meaningful inside the build job. Another job must download using `artifact-id`.
+The reusable build workflow adds `php-version`, `pm-version-major`, `artifact-name`, `axolotl-ref`, and `phpstan-server` inputs. Set `axolotl-ref` to an Axolotl-PM Git ref before PHPStan. Use the verified release tag `5.53.0` for ordinary analysis, or its full commit SHA `6f76778a7bed75ca75046d2f0c185bef1ed59ae9` when strict reproducibility is required. Keep the server source ref independent of the tested runtime version. The workflow exports `plugin-name`, `plugin-version`, `sha256`, `artifact-name`, and immutable `artifact-id`. Local artifact paths are only meaningful inside the build job. Another job must download using `artifact-id`.
 
 ## Optional static analysis
 
@@ -111,7 +111,7 @@ Check out the Axolotl-PM source, then pass its local path to the composite actio
       - uses: actions/checkout@v7
         with:
           repository: axolotl-pm/PocketMine-MP
-          ref: 5.52.0
+          ref: 5.53.0
           path: .devtools-server
           persist-credentials: false
       - id: build

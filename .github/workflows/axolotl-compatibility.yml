@@ -22,8 +22,8 @@ jobs:
   representative:
     runs-on: ubuntu-24.04
     env:
-      BASELINE_TAG: "5.52.0"
-      BASELINE_SHA: c74f799cf1bea81e1aadd875a3f87691d438f7a0
+      BASELINE_TAG: "5.53.0"
+      BASELINE_SHA: 6f76778a7bed75ca75046d2f0c185bef1ed59ae9
     steps:
       - name: Resolve latest stable Axolotl-PM release
         id: release
