@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Change shaded virion namespaces in standalone plugin PHARs from `<base>\_DevTools\<virion>_<hash>` to `<base>\_DevTools\_<hash>\<antigen>` so the original virion antigen namespace is preserved after shading, matching Poggit and Pharynx. The deterministic 12-character SHA-256 hash input stays unchanged.
+
 ## 4.2.0 - 2026-12-13
 
 ### Added

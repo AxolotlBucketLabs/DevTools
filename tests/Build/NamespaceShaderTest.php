@@ -768,13 +768,13 @@ PHP);
 		$shader = new NamespaceShader();
 		$shader->shadeDirectory(
 			$directory,
-			['NhanAZ\FixtureLibrary' => 'NhanAZ\FixtureLibraryExample\_DevTools\FixtureLibrary_fixture'],
+			['NhanAZ\FixtureLibrary' => 'NhanAZ\FixtureLibraryExample\_DevTools\_0123456789ab\NhanAZ\FixtureLibrary'],
 		);
 		$shader->assertNoNamespaceReferences($directory, ['NhanAZ\FixtureLibrary']);
 
 		$result = file_get_contents($path);
 		self::assertIsString($result);
-		self::assertStringContainsString('NhanAZ\FixtureLibraryExample\_DevTools\FixtureLibrary_fixture', $result);
+		self::assertStringContainsString('NhanAZ\FixtureLibraryExample\_DevTools\_0123456789ab\NhanAZ\FixtureLibrary', $result);
 		self::assertStringContainsString('NhanAZ\\FixtureLibraryExample', $result);
 		self::assertStringNotContainsString('use NhanAZ\FixtureLibrary\FixtureLibrary;', $result);
 	}
