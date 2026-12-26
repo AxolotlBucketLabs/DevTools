@@ -400,10 +400,9 @@ final class PharBuilder
 		if ($base === '') {
 			$base = self::PRIVATE_NAMESPACE_PREFIX . preg_replace('/^(?=[0-9])|[^A-Za-z0-9_]/', self::INVALID_NAMESPACE_CHARACTER, $plugin->description->getName());
 		}
-		$name = preg_replace('/^(?=[0-9])|[^A-Za-z0-9_]/', self::INVALID_NAMESPACE_CHARACTER, $virion->manifest->name);
 		$digest = substr(hash(HashAlgorithm::SHA256, strtolower($plugin->description->getName() . self::PRIVATE_NAMESPACE_SEPARATOR . $virion->manifest->name . self::PRIVATE_NAMESPACE_SEPARATOR . $virion->manifest->antigen)), 0, self::PRIVATE_NAMESPACE_HASH_LENGTH);
 
-		return $base . '\\_DevTools\\' . $name . '_' . $digest;
+		return $base . '\\_DevTools\\_' . $digest . '\\' . ltrim($virion->manifest->antigen, '\\');
 	}
 
 	/**

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AxolotlBucketLabs\DevTools\Tests\Build;
 
 use AxolotlBucketLabs\DevTools\Build\BuildException;
+use AxolotlBucketLabs\DevTools\Build\NamespaceShader;
 use AxolotlBucketLabs\DevTools\Build\VirionBuilder;
 use AxolotlBucketLabs\DevTools\Support\PhpSourceInspector;
 use AxolotlBucketLabs\DevTools\Support\YamlReader;
@@ -20,6 +21,7 @@ use function fclose;
 use function file_get_contents;
 use function file_put_contents;
 use function glob;
+use function hash;
 use function hash_file;
 use function proc_close;
 use function proc_open;
@@ -51,11 +53,21 @@ final class PharBuilderTest extends TestCase
 		);
 
 		$phar = new Phar($result->outputPath);
+		$expected = 'DevToolsExample\\HelloShared\\_DevTools\\_'
+			. substr(hash('sha256', strtolower('HelloShared|SharedGreeting|DevToolsExample\\SharedGreeting')), 0, 12)
+			. '\\DevToolsExample\\SharedGreeting';
 		self::assertSame('HelloShared', $result->pluginName);
-		self::assertCount(1, $result->shadedVirions);
+		self::assertSame(['DevToolsExample\\SharedGreeting' => $expected], $result->shadedVirions);
+		self::assertStringContainsString($expected, $phar['src/Main.php']->getContent());
 		self::assertStringNotContainsString(
-			'DevToolsExample\\SharedGreeting',
+			'use DevToolsExample\\SharedGreeting',
 			$phar['src/Main.php']->getContent(),
+		);
+		$this->assertPharHasNoUnshadedReferences(
+			$result->outputPath,
+			['DevToolsExample\\SharedGreeting'],
+			$result->shadedVirions,
+			'inspect-hello-shared',
 		);
 		self::assertTrue(isset($phar['META-INF/virions/SharedGreeting/LICENSE']));
 	}
@@ -86,7 +98,10 @@ final class PharBuilderTest extends TestCase
 		$result = $this->builder()->build($project, $virions, $output);
 
 		self::assertFileExists($result->outputPath);
-		self::assertCount(1, $result->shadedVirions);
+		$expected = 'Fixture\\Build\\_DevTools\\_'
+			. substr(hash('sha256', strtolower('BuildFixture|SharedVirion|Shared\\Virion')), 0, 12)
+			. '\\Shared\\Virion';
+		self::assertSame(['Shared\\Virion' => $expected], $result->shadedVirions);
 		$target = $result->shadedVirions['Shared\Virion'];
 		$manifest = file_get_contents($project . DIRECTORY_SEPARATOR . 'plugin.yml');
 		self::assertIsString($manifest);
@@ -116,8 +131,42 @@ final class PharBuilderTest extends TestCase
 				$allPhp .= $entry->getContent();
 			}
 		}
-		self::assertStringNotContainsString('Shared\Virion', $allPhp);
+		$this->assertPharHasNoUnshadedReferences(
+			$result->outputPath,
+			['Shared\\Virion'],
+			$result->shadedVirions,
+			'inspect-build-fixture',
+		);
 		self::assertStringNotContainsString(str_replace('\\', '/', $virions), $allPhp);
+	}
+
+	/**
+	 * @param list<string>          $namespaces
+	 * @param array<string, string> $shaded
+	 */
+	private function assertPharHasNoUnshadedReferences(
+		string $pharPath,
+		array $namespaces,
+		array $shaded,
+		string $directoryName,
+	) : void {
+		$inspected = $this->temporaryDirectory . DIRECTORY_SEPARATOR . $directoryName;
+		$this->filesystem->ensureDirectory($inspected);
+		$prefix = 'phar://' . str_replace('\\', '/', $pharPath) . '/';
+		$phar = new Phar($pharPath);
+		foreach (new \RecursiveIteratorIterator($phar) as $entry) {
+			if (!$entry instanceof PharFileInfo || !$entry->isFile()) {
+				continue;
+			}
+			if (!str_ends_with(strtolower($entry->getFilename()), '.php')) {
+				continue;
+			}
+			$relative = substr(str_replace('\\', '/', $entry->getPathname()), strlen($prefix));
+			$target = $inspected . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relative);
+			$this->filesystem->ensureDirectory(dirname($target));
+			file_put_contents($target, $entry->getContent());
+		}
+		(new NamespaceShader())->assertNoNamespaceReferences($inspected, $namespaces, $shaded);
 	}
 
 	public function test_php_include_files_in_include_paths_are_shaded_and_run_from_a_clean_process() : void
