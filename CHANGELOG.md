@@ -1,10 +1,15 @@
 # Changelog
 
-## Unreleased
+## 4.3.0 - 2026-12-26
 
 ### Changed
 
 - Change shaded virion namespaces in standalone plugin PHARs from `<base>\_DevTools\<virion>_<hash>` to `<base>\_DevTools\_<hash>\<antigen>` so the original virion antigen namespace is preserved after shading, matching Poggit and Pharynx. The deterministic 12-character SHA-256 hash input stays unchanged.
+
+### Compatibility
+
+- Development and compatibility checks target Axolotl-PM 5.53.0.
+- PHP 8.4 remains the minimum supported version. CI covers PHP 8.4 and 8.5.
 
 ## 4.2.0 - 2026-12-13
 
