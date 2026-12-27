@@ -6,6 +6,7 @@ See the [architecture overview](ARCHITECTURE.md) for how folder loading, shared 
 
 [![CI](https://github.com/AxolotlBucketLabs/DevTools/actions/workflows/ci.yml/badge.svg)](https://github.com/AxolotlBucketLabs/DevTools/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/AxolotlBucketLabs/DevTools)](https://github.com/AxolotlBucketLabs/DevTools/releases/latest)
+[![Projects using DevTools](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FAxolotlBucketLabs%2FDevTools%2Fmain%2Fdocs%2Fecosystem.json&amp;query=%24.summary.total_repositories&amp;label=Projects%20using%20DevTools&amp;color=blue)](docs/ecosystem.md)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Discord server online members](https://img.shields.io/discord/1568295845374206052?label=Discord&amp;logo=discord&amp;logoColor=white&amp;color=5865F2)](https://discord.gg/Pk4FrNvHnM)
 
