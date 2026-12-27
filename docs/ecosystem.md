@@ -1,6 +1,6 @@
 # DevTools ecosystem inventory
 
-This page gives a short human-readable summary of active public projects whose default-branch workflows reference DevTools. The inventory was refreshed on 2026-12-13 by inspecting 172 repositories and 208 workflow files. The complete inventory and its counts are stored in [`ecosystem.json`](ecosystem.json). The data contract is described by [`ecosystem.schema.json`](ecosystem.schema.json).
+This page gives a short human-readable summary of active public projects whose default-branch workflows reference DevTools. The inventory was refreshed on 2026-12-27 by inspecting 384 repositories and 388 workflow files. The complete inventory and its counts are stored in [`ecosystem.json`](ecosystem.json). The data contract is described by [`ecosystem.schema.json`](ecosystem.schema.json).
 
 The latest stable release version and source commit represented by this inventory are stored in the `devtools` object in [`ecosystem.json`](ecosystem.json). The inventory records the current stable release, not each project's selected pin.
 
@@ -8,14 +8,19 @@ The latest stable release version and source commit represented by this inventor
 
 The table below summarizes the repository totals stored in `ecosystem.json`.
 
-| Organization | Repositories |
+| GitHub owner | Repositories |
 | --- | ---: |
-| [AxolotlBucketLabs](https://github.com/AxolotlBucketLabs) | 19 |
-| [NhanAZ-Plugins](https://github.com/NhanAZ-Plugins) | 87 |
+| [AxolotlBucketLabs](https://github.com/AxolotlBucketLabs) | 22 |
+| [NhanAZ-Plugins](https://github.com/NhanAZ-Plugins) | 97 |
 | [NhanAZ-Libraries](https://github.com/NhanAZ-Libraries) | 5 |
 | [thebigcrafter](https://github.com/thebigcrafter) | 13 |
 | [ReinfyTeam](https://github.com/ReinfyTeam) | 14 |
-| **Total** | **138** |
+| [Akari-my](https://github.com/Akari-my) | 3 |
+| [Cosmoverse](https://github.com/Cosmoverse) | 1 |
+| [Muqsit](https://github.com/Muqsit) | 1 |
+| [nicholass003](https://github.com/nicholass003) | 1 |
+| [pupggers](https://github.com/pupggers) | 2 |
+| **Total** | **159** |
 
 ## Using the data
 
@@ -25,9 +30,9 @@ Run `composer ecosystem` after changing the JSON or schema. After a stable relea
 
 ## Scope and method
 
-A repository is counted when its active public default-branch workflow uses the DevTools action or calls one of DevTools' reusable workflows. Archived repositories, repositories without a current DevTools workflow reference, organization-level repositories, and repositories that only mention DevTools in documentation are excluded.
+A repository is counted when its public, non-archived default-branch workflow invokes the DevTools action or a reusable workflow, or checks out DevTools and invokes its CLI for a build. Forks qualify when their own workflows meet this rule. DevTools itself and documentation-only mentions are excluded.
 
-The transferred ScoreHud and await-generator repositories are also excluded because their default-branch workflows do not reference DevTools. BedrockNexus is documented separately because its workflow template is maintained outside this inventory.
+The [December 2026 audit](ecosystem-audit-2026-12-27.md) records the discovery method, newly found consumers and exclusions. BedrockNexus maintains a [workflow template](https://github.com/BedrockNexus/plugin-workflows/blob/main/templates/axolotl.yml) separately. Templates are not consumer projects.
 
 ## Limitations
 

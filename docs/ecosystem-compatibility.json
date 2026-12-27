@@ -10,6 +10,44 @@
       "prepare_dependencies": false
     },
     {
+      "repository": "AxolotlBucketLabs/await-generator",
+      "project": "await-generator",
+      "roles": [
+        "virion"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "AxolotlBucketLabs/BedrockEconomy",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false,
+      "virions_path": ".devtools-virions",
+      "dependencies": [
+        {
+          "type": "git",
+          "name": "Commando",
+          "repository": "AxolotlBucketLabs/Commando",
+          "ref": "2805b27f6f9ec7f850b5b5ecf4b571c931b8766c"
+        },
+        {
+          "type": "phar",
+          "name": "await-generator",
+          "url": "https://github.com/AxolotlBucketLabs/await-generator/releases/download/3.6.4/await-generator.phar",
+          "filename": "await-generator.phar",
+          "sha256": "00d0d10bc3349a37d83baa489c6b176fa2dc6e1d7ef201391885dbca17690d62"
+        },
+        {
+          "type": "git",
+          "name": "libSQL",
+          "repository": "AxolotlBucketLabs/libSQL",
+          "ref": "b2c5b8737a1944acd0be17c56e88c1f29c75ebb9"
+        }
+      ]
+    },
+    {
       "repository": "AxolotlBucketLabs/Commando",
       "project": ".",
       "roles": [
@@ -69,6 +107,14 @@
     },
     {
       "repository": "AxolotlBucketLabs/libpmform",
+      "project": ".",
+      "roles": [
+        "virion"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "AxolotlBucketLabs/libSQL",
       "project": ".",
       "roles": [
         "virion"
@@ -233,6 +279,22 @@
         "plugin"
       ],
       "prepare_dependencies": false
+    },
+    {
+      "repository": "NhanAZ-Plugins/AddFoods",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false,
+      "dependencies": [
+        {
+          "type": "git",
+          "name": "ResourcePackManager",
+          "repository": "AxolotlBucketLabs/ResourcePackManager",
+          "ref": "f26958a56e81b08f317187e85f175f278f1fdbd2"
+        }
+      ]
     },
     {
       "repository": "NhanAZ-Plugins/AdvancedRules",
@@ -447,6 +509,14 @@
       "prepare_dependencies": false
     },
     {
+      "repository": "NhanAZ-Plugins/CopperVanillaMods",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false
+    },
+    {
       "repository": "NhanAZ-Plugins/CopyPasteBuildDP",
       "project": ".",
       "roles": [
@@ -599,14 +669,6 @@
       "prepare_dependencies": false
     },
     {
-      "repository": "NhanAZ-Plugins/GolemAgent",
-      "project": ".",
-      "roles": [
-        "plugin"
-      ],
-      "prepare_dependencies": false
-    },
-    {
       "repository": "NhanAZ-Plugins/GuardianJoin",
       "project": ".",
       "roles": [
@@ -695,6 +757,39 @@
       "prepare_dependencies": false
     },
     {
+      "repository": "NhanAZ-Plugins/Lifesteal",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false,
+      "dependencies": [
+        {
+          "type": "git",
+          "name": "ResourcePackManager",
+          "repository": "AxolotlBucketLabs/ResourcePackManager",
+          "ref": "f26958a56e81b08f317187e85f175f278f1fdbd2"
+        }
+      ]
+    },
+    {
+      "repository": "NhanAZ-Plugins/LittleBrother",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": true
+    },
+    {
+      "repository": "NhanAZ-Plugins/MagicCrates",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": true,
+      "virions_path": ".devtools-virions"
+    },
+    {
       "repository": "NhanAZ-Plugins/Mask",
       "project": ".",
       "roles": [
@@ -735,6 +830,15 @@
       "prepare_dependencies": false
     },
     {
+      "repository": "NhanAZ-Plugins/NoBedrockBridging",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": true,
+      "virions_path": ".devtools-virions"
+    },
+    {
       "repository": "NhanAZ-Plugins/NoCraftItem",
       "project": ".",
       "roles": [
@@ -765,6 +869,22 @@
         "plugin"
       ],
       "prepare_dependencies": false
+    },
+    {
+      "repository": "NhanAZ-Plugins/Oceanite",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false,
+      "dependencies": [
+        {
+          "type": "git",
+          "name": "ResourcePackManager",
+          "repository": "AxolotlBucketLabs/ResourcePackManager",
+          "ref": "b8e065754b92e6a98c2db7ce9a3d3182e6fce7c0"
+        }
+      ]
     },
     {
       "repository": "NhanAZ-Plugins/OhMyTest",
@@ -891,6 +1011,14 @@
       "prepare_script": "tools/prepare-libbook.php"
     },
     {
+      "repository": "NhanAZ-Plugins/SimplySickles",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false
+    },
+    {
       "repository": "NhanAZ-Plugins/SlapperParticle",
       "project": ".",
       "roles": [
@@ -900,6 +1028,14 @@
     },
     {
       "repository": "NhanAZ-Plugins/SoundAPI",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "NhanAZ-Plugins/SpectreZone",
       "project": ".",
       "roles": [
         "plugin"
@@ -929,6 +1065,14 @@
         "plugin"
       ],
       "prepare_dependencies": false
+    },
+    {
+      "repository": "NhanAZ-Plugins/TopStats",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": true
     },
     {
       "repository": "NhanAZ-Plugins/TradeNPC",
@@ -984,6 +1128,15 @@
           "ref": "b8e065754b92e6a98c2db7ce9a3d3182e6fce7c0"
         }
       ]
+    },
+    {
+      "repository": "NhanAZ-Plugins/WindChimes",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": true,
+      "virions_path": ".devtools-virions"
     },
     {
       "repository": "NhanAZ-Plugins/Wings",
@@ -1218,6 +1371,76 @@
         "plugin"
       ],
       "prepare_dependencies": true
+    },
+    {
+      "repository": "Akari-my/FriendsX",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false,
+      "virions_path": ".devtools-virions"
+    },
+    {
+      "repository": "Akari-my/PurePermsX",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false,
+      "virions_path": ".devtools-virions"
+    },
+    {
+      "repository": "Akari-my/Shoppu",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false,
+      "virions_path": ".devtools-virions"
+    },
+    {
+      "repository": "Cosmoverse/NpcDialogue",
+      "project": ".",
+      "roles": [
+        "virion"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "Muqsit/InvMenu",
+      "project": ".",
+      "roles": [
+        "virion"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "nicholass003/LittleBrother",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false,
+      "virions_path": ".devtools-virions"
+    },
+    {
+      "repository": "pupggers/CustomEnchants",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": true,
+      "virions_path": ".devtools-virions"
+    },
+    {
+      "repository": "pupggers/CustomEnchantsSouls",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false,
+      "virions_path": ".devtools-virions"
     }
   ]
 }

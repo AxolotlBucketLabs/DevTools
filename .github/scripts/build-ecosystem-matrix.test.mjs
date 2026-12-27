@@ -12,8 +12,8 @@ test('ecosystem compatibility profiles produce one build for every declared role
 	const expectedRoleCount = compatibility.projects.reduce((count, project) => count + project.roles.length, 0);
 
 	assert.equal(matrix.length, expectedRoleCount);
-	assert.equal(compatibility.projects.length, 138);
-	assert.equal(matrix.length, 144);
+	assert.equal(compatibility.projects.length, inventory.summary.total_repositories);
+	assert.equal(new Set(matrix.map(({ repository }) => repository)).size, inventory.summary.total_repositories);
 	assert.ok(matrix.some(({ repository, type, submodules }) => repository === 'NhanAZ-Plugins/AdvancedRules' && type === 'plugin' && submodules === 'true'));
 	assert.ok(matrix.some(({ repository, type, submodules }) => repository === 'NhanAZ-Plugins/Calculator' && type === 'plugin' && submodules === 'true'));
 	assert.ok(matrix.some(({ repository, type }) => repository === 'AxolotlBucketLabs/CustomAlerts' && type === 'plugin'));

@@ -8,19 +8,20 @@
       "NhanAZ-Plugins",
       "NhanAZ-Libraries",
       "thebigcrafter",
-      "ReinfyTeam"
+      "ReinfyTeam",
+      "Akari-my",
+      "Cosmoverse",
+      "Muqsit",
+      "nicholass003",
+      "pupggers"
     ],
     "include_archived": false,
-    "repositories_inspected": 172,
-    "workflow_files_inspected": 208,
-    "counting_rule": "Count a repository when its current public, non-archived default-branch workflow uses AxolotlBucketLabs/DevTools directly or calls one of its reusable workflows. Inventory refreshed 2026-12-13.",
+    "repositories_inspected": 384,
+    "workflow_files_inspected": 388,
+    "counting_rule": "Count active public repositories whose default-branch workflows invoke the DevTools action or reusable workflows, or check out DevTools and invoke its CLI for a build. Exclude DevTools itself. Inventory refreshed 2026-12-27.",
     "exclusions": [
       {
         "name": "ScoreHud",
-        "reason": "The transferred repository default branch does not currently reference DevTools."
-      },
-      {
-        "name": "await-generator",
         "reason": "The transferred repository default branch does not currently reference DevTools."
       },
       {
@@ -42,24 +43,28 @@
       {
         "name": "Repositories no longer publicly resolvable",
         "reason": "Repositories returning 404 from the public GitHub API are excluded."
+      },
+      {
+        "name": "DevTools itself",
+        "reason": "Self-build and example workflows are not external consumers."
       }
     ]
   },
   "devtools": {
-    "stable_version": "v4.2.0",
-    "stable_commit": "b5331500e965ece802a81a066045340b625ac41b",
+    "stable_version": "v4.3.0",
+    "stable_commit": "950edd29601275212a9cca5b1f57d705c06b3dba",
     "reference_policy": "Use @latest to follow stable DevTools releases across major versions. Exact release tags and commit pins are also supported for projects that need a controlled version. This inventory records the current stable release, not each project's selected pin."
   },
   "summary": {
-    "total_repositories": 138,
+    "total_repositories": 159,
     "organization_totals": [
       {
         "organization": "AxolotlBucketLabs",
-        "repositories": 19
+        "repositories": 22
       },
       {
         "organization": "NhanAZ-Plugins",
-        "repositories": 87
+        "repositories": 97
       },
       {
         "organization": "NhanAZ-Libraries",
@@ -72,6 +77,26 @@
       {
         "organization": "ReinfyTeam",
         "repositories": 14
+      },
+      {
+        "organization": "Akari-my",
+        "repositories": 3
+      },
+      {
+        "organization": "Cosmoverse",
+        "repositories": 1
+      },
+      {
+        "organization": "Muqsit",
+        "repositories": 1
+      },
+      {
+        "organization": "nicholass003",
+        "repositories": 1
+      },
+      {
+        "organization": "pupggers",
+        "repositories": 2
       }
     ]
   },
@@ -80,6 +105,16 @@
       "organization": "AxolotlBucketLabs",
       "name": "arithmexp",
       "url": "https://github.com/AxolotlBucketLabs/arithmexp"
+    },
+    {
+      "organization": "AxolotlBucketLabs",
+      "name": "await-generator",
+      "url": "https://github.com/AxolotlBucketLabs/await-generator"
+    },
+    {
+      "organization": "AxolotlBucketLabs",
+      "name": "BedrockEconomy",
+      "url": "https://github.com/AxolotlBucketLabs/BedrockEconomy"
     },
     {
       "organization": "AxolotlBucketLabs",
@@ -120,6 +155,11 @@
       "organization": "AxolotlBucketLabs",
       "name": "libpmform",
       "url": "https://github.com/AxolotlBucketLabs/libpmform"
+    },
+    {
+      "organization": "AxolotlBucketLabs",
+      "name": "libSQL",
+      "url": "https://github.com/AxolotlBucketLabs/libSQL"
     },
     {
       "organization": "AxolotlBucketLabs",
@@ -200,6 +240,11 @@
       "organization": "NhanAZ-Plugins",
       "name": "aBuyParticles",
       "url": "https://github.com/NhanAZ-Plugins/aBuyParticles"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "AddFoods",
+      "url": "https://github.com/NhanAZ-Plugins/AddFoods"
     },
     {
       "organization": "NhanAZ-Plugins",
@@ -323,6 +368,11 @@
     },
     {
       "organization": "NhanAZ-Plugins",
+      "name": "CopperVanillaMods",
+      "url": "https://github.com/NhanAZ-Plugins/CopperVanillaMods"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
       "name": "CopyPasteBuildDP",
       "url": "https://github.com/NhanAZ-Plugins/CopyPasteBuildDP"
     },
@@ -408,11 +458,6 @@
     },
     {
       "organization": "NhanAZ-Plugins",
-      "name": "GolemAgent",
-      "url": "https://github.com/NhanAZ-Plugins/GolemAgent"
-    },
-    {
-      "organization": "NhanAZ-Plugins",
       "name": "GuardianJoin",
       "url": "https://github.com/NhanAZ-Plugins/GuardianJoin"
     },
@@ -468,6 +513,21 @@
     },
     {
       "organization": "NhanAZ-Plugins",
+      "name": "Lifesteal",
+      "url": "https://github.com/NhanAZ-Plugins/Lifesteal"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "LittleBrother",
+      "url": "https://github.com/NhanAZ-Plugins/LittleBrother"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "MagicCrates",
+      "url": "https://github.com/NhanAZ-Plugins/MagicCrates"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
       "name": "Mask",
       "url": "https://github.com/NhanAZ-Plugins/Mask"
     },
@@ -488,6 +548,11 @@
     },
     {
       "organization": "NhanAZ-Plugins",
+      "name": "NoBedrockBridging",
+      "url": "https://github.com/NhanAZ-Plugins/NoBedrockBridging"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
       "name": "NoCraftItem",
       "url": "https://github.com/NhanAZ-Plugins/NoCraftItem"
     },
@@ -505,6 +570,11 @@
       "organization": "NhanAZ-Plugins",
       "name": "NoTP",
       "url": "https://github.com/NhanAZ-Plugins/NoTP"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "Oceanite",
+      "url": "https://github.com/NhanAZ-Plugins/Oceanite"
     },
     {
       "organization": "NhanAZ-Plugins",
@@ -578,6 +648,11 @@
     },
     {
       "organization": "NhanAZ-Plugins",
+      "name": "SimplySickles",
+      "url": "https://github.com/NhanAZ-Plugins/SimplySickles"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
       "name": "SlapperParticle",
       "url": "https://github.com/NhanAZ-Plugins/SlapperParticle"
     },
@@ -585,6 +660,11 @@
       "organization": "NhanAZ-Plugins",
       "name": "SoundAPI",
       "url": "https://github.com/NhanAZ-Plugins/SoundAPI"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "SpectreZone",
+      "url": "https://github.com/NhanAZ-Plugins/SpectreZone"
     },
     {
       "organization": "NhanAZ-Plugins",
@@ -600,6 +680,11 @@
       "organization": "NhanAZ-Plugins",
       "name": "TerrainGenerator",
       "url": "https://github.com/NhanAZ-Plugins/TerrainGenerator"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "TopStats",
+      "url": "https://github.com/NhanAZ-Plugins/TopStats"
     },
     {
       "organization": "NhanAZ-Plugins",
@@ -620,6 +705,11 @@
       "organization": "NhanAZ-Plugins",
       "name": "VisibleBorder",
       "url": "https://github.com/NhanAZ-Plugins/VisibleBorder"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "WindChimes",
+      "url": "https://github.com/NhanAZ-Plugins/WindChimes"
     },
     {
       "organization": "NhanAZ-Plugins",
@@ -765,6 +855,46 @@
       "organization": "thebigcrafter",
       "name": "KygekWhitelistKick",
       "url": "https://github.com/thebigcrafter/KygekWhitelistKick"
+    },
+    {
+      "organization": "Akari-my",
+      "name": "FriendsX",
+      "url": "https://github.com/Akari-my/FriendsX"
+    },
+    {
+      "organization": "Akari-my",
+      "name": "PurePermsX",
+      "url": "https://github.com/Akari-my/PurePermsX"
+    },
+    {
+      "organization": "Akari-my",
+      "name": "Shoppu",
+      "url": "https://github.com/Akari-my/Shoppu"
+    },
+    {
+      "organization": "Cosmoverse",
+      "name": "NpcDialogue",
+      "url": "https://github.com/Cosmoverse/NpcDialogue"
+    },
+    {
+      "organization": "Muqsit",
+      "name": "InvMenu",
+      "url": "https://github.com/Muqsit/InvMenu"
+    },
+    {
+      "organization": "nicholass003",
+      "name": "LittleBrother",
+      "url": "https://github.com/nicholass003/LittleBrother"
+    },
+    {
+      "organization": "pupggers",
+      "name": "CustomEnchants",
+      "url": "https://github.com/pupggers/CustomEnchants"
+    },
+    {
+      "organization": "pupggers",
+      "name": "CustomEnchantsSouls",
+      "url": "https://github.com/pupggers/CustomEnchantsSouls"
     }
   ]
 }
