@@ -16,6 +16,7 @@ test('ecosystem compatibility profiles produce one build for every declared role
 	assert.equal(new Set(matrix.map(({ repository }) => repository)).size, inventory.summary.total_repositories);
 	assert.ok(matrix.some(({ repository, type, submodules }) => repository === 'NhanAZ-Plugins/AdvancedRules' && type === 'plugin' && submodules === 'true'));
 	assert.ok(matrix.some(({ repository, type, submodules }) => repository === 'NhanAZ-Plugins/Calculator' && type === 'plugin' && submodules === 'true'));
+	assert.ok(matrix.some(({ repository, type, submodules }) => repository === 'AxolotlBucketLabs/EasyEdit' && type === 'plugin' && submodules === 'true'));
 	assert.ok(matrix.some(({ repository, type }) => repository === 'AxolotlBucketLabs/CustomAlerts' && type === 'plugin'));
 	assert.ok(matrix.some(({ repository, type }) => repository === 'AxolotlBucketLabs/GHRP' && type === 'plugin'));
 	assert.ok(matrix.some(({ repository, prepare_dependencies, prepare_script }) =>

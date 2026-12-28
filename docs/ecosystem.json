@@ -13,12 +13,13 @@
       "Cosmoverse",
       "Muqsit",
       "nicholass003",
-      "pupggers"
+      "pupggers",
+      "ninjaknights"
     ],
     "include_archived": false,
-    "repositories_inspected": 384,
-    "workflow_files_inspected": 388,
-    "counting_rule": "Count active public repositories whose default-branch workflows invoke the DevTools action or reusable workflows, or check out DevTools and invoke its CLI for a build. Exclude DevTools itself. Inventory refreshed 2026-12-27.",
+    "repositories_inspected": 381,
+    "workflow_files_inspected": 372,
+    "counting_rule": "Count active public repositories whose default-branch workflows invoke the DevTools action or reusable workflows, or check out DevTools and invoke its CLI for a build. Exclude DevTools itself. Inventory refreshed 2026-12-28.",
     "exclusions": [
       {
         "name": "ScoreHud",
@@ -56,15 +57,15 @@
     "reference_policy": "Use @latest to follow stable DevTools releases across major versions. Exact release tags and commit pins are also supported for projects that need a controlled version. This inventory records the current stable release, not each project's selected pin."
   },
   "summary": {
-    "total_repositories": 159,
+    "total_repositories": 166,
     "organization_totals": [
       {
         "organization": "AxolotlBucketLabs",
-        "repositories": 22
+        "repositories": 23
       },
       {
         "organization": "NhanAZ-Plugins",
-        "repositories": 97
+        "repositories": 102
       },
       {
         "organization": "NhanAZ-Libraries",
@@ -97,6 +98,10 @@
       {
         "organization": "pupggers",
         "repositories": 2
+      },
+      {
+        "organization": "ninjaknights",
+        "repositories": 1
       }
     ]
   },
@@ -130,6 +135,11 @@
       "organization": "AxolotlBucketLabs",
       "name": "Customies",
       "url": "https://github.com/AxolotlBucketLabs/Customies"
+    },
+    {
+      "organization": "AxolotlBucketLabs",
+      "name": "EasyEdit",
+      "url": "https://github.com/AxolotlBucketLabs/EasyEdit"
     },
     {
       "organization": "AxolotlBucketLabs",
@@ -648,6 +658,11 @@
     },
     {
       "organization": "NhanAZ-Plugins",
+      "name": "Sell",
+      "url": "https://github.com/NhanAZ-Plugins/Sell"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
       "name": "SimplySickles",
       "url": "https://github.com/NhanAZ-Plugins/SimplySickles"
     },
@@ -660,6 +675,16 @@
       "organization": "NhanAZ-Plugins",
       "name": "SoundAPI",
       "url": "https://github.com/NhanAZ-Plugins/SoundAPI"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "Spawner",
+      "url": "https://github.com/NhanAZ-Plugins/Spawner"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "SpawnParticles",
+      "url": "https://github.com/NhanAZ-Plugins/SpawnParticles"
     },
     {
       "organization": "NhanAZ-Plugins",
@@ -680,6 +705,11 @@
       "organization": "NhanAZ-Plugins",
       "name": "TerrainGenerator",
       "url": "https://github.com/NhanAZ-Plugins/TerrainGenerator"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "TopIS",
+      "url": "https://github.com/NhanAZ-Plugins/TopIS"
     },
     {
       "organization": "NhanAZ-Plugins",
@@ -720,6 +750,11 @@
       "organization": "NhanAZ-Plugins",
       "name": "WorldsLoader",
       "url": "https://github.com/NhanAZ-Plugins/WorldsLoader"
+    },
+    {
+      "organization": "NhanAZ-Plugins",
+      "name": "XYZ",
+      "url": "https://github.com/NhanAZ-Plugins/XYZ"
     },
     {
       "organization": "ReinfyTeam",
@@ -895,6 +930,11 @@
       "organization": "pupggers",
       "name": "CustomEnchantsSouls",
       "url": "https://github.com/pupggers/CustomEnchantsSouls"
+    },
+    {
+      "organization": "ninjaknights",
+      "name": "nk-cosmetics-pmmp",
+      "url": "https://github.com/ninjaknights/nk-cosmetics-pmmp"
     }
   ]
 }

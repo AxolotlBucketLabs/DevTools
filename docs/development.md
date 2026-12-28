@@ -61,7 +61,7 @@ the [team workflow guide](https://docs.graphify.com/cookbooks/shared-team-graph)
 
 ## Ecosystem compatibility check
 
-The scheduled and manually dispatched [`ecosystem-compatibility.yml`](../.github/workflows/ecosystem-compatibility.yml) workflow builds every repository in the [ecosystem inventory](ecosystem.md), once for each declared role. The refreshed inventory produces 165 plugin or virion builds across 159 repositories, including 6 dual-role projects.
+The scheduled and manually dispatched [`ecosystem-compatibility.yml`](../.github/workflows/ecosystem-compatibility.yml) workflow builds every repository in the [ecosystem inventory](ecosystem.md), once for each declared role. The refreshed inventory produces 172 plugin or virion builds across 166 repositories, including 6 dual-role projects.
 
 [`ecosystem-compatibility.json`](ecosystem-compatibility.json) records each repository's project path, plugin or virion roles, and whether a plugin build needs locked Composer preparation. Each job checks out the repository's current default branch. The matrix generator checks that its repository set matches the public inventory, and each job checks the current manifests against the recorded profile before building. Refresh the profile when a repository is added to or removed from the inventory, changes its role manifests at the recorded path, or changes whether it needs Composer preparation.
 

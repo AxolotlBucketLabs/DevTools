@@ -72,6 +72,15 @@
       "prepare_dependencies": false
     },
     {
+      "repository": "AxolotlBucketLabs/EasyEdit",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false,
+      "submodules": true
+    },
+    {
       "repository": "AxolotlBucketLabs/EconomyProviderAPI",
       "project": ".",
       "roles": [
@@ -1012,6 +1021,14 @@
       "prepare_script": "tools/prepare-libbook.php"
     },
     {
+      "repository": "NhanAZ-Plugins/Sell",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false
+    },
+    {
       "repository": "NhanAZ-Plugins/SimplySickles",
       "project": ".",
       "roles": [
@@ -1029,6 +1046,22 @@
     },
     {
       "repository": "NhanAZ-Plugins/SoundAPI",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "NhanAZ-Plugins/Spawner",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "NhanAZ-Plugins/SpawnParticles",
       "project": ".",
       "roles": [
         "plugin"
@@ -1061,6 +1094,14 @@
     },
     {
       "repository": "NhanAZ-Plugins/TerrainGenerator",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "NhanAZ-Plugins/TopIS",
       "project": ".",
       "roles": [
         "plugin"
@@ -1149,6 +1190,14 @@
     },
     {
       "repository": "NhanAZ-Plugins/WorldsLoader",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false
+    },
+    {
+      "repository": "NhanAZ-Plugins/XYZ",
       "project": ".",
       "roles": [
         "plugin"
@@ -1442,6 +1491,14 @@
       ],
       "prepare_dependencies": false,
       "virions_path": ".devtools-virions"
+    },
+    {
+      "repository": "ninjaknights/nk-cosmetics-pmmp",
+      "project": ".",
+      "roles": [
+        "plugin"
+      ],
+      "prepare_dependencies": false
     }
   ]
 }
