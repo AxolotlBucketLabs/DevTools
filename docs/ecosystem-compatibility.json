@@ -787,7 +787,8 @@
         "plugin"
       ],
       "prepare_dependencies": true,
-      "virions_path": ".devtools-virions"
+      "virions_path": ".devtools-virions",
+      "prepare_script": "tools/prepare-axolotl-compat.php"
     },
     {
       "repository": "NhanAZ-Plugins/Mask",
@@ -1421,7 +1422,7 @@
       "roles": [
         "plugin"
       ],
-      "prepare_dependencies": false,
+      "prepare_dependencies": true,
       "virions_path": ".devtools-virions"
     },
     {

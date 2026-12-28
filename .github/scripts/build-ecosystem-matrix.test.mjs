@@ -18,6 +18,11 @@ test('ecosystem compatibility profiles produce one build for every declared role
 	assert.ok(matrix.some(({ repository, type, submodules }) => repository === 'NhanAZ-Plugins/Calculator' && type === 'plugin' && submodules === 'true'));
 	assert.ok(matrix.some(({ repository, type }) => repository === 'AxolotlBucketLabs/CustomAlerts' && type === 'plugin'));
 	assert.ok(matrix.some(({ repository, type }) => repository === 'AxolotlBucketLabs/GHRP' && type === 'plugin'));
+	assert.ok(matrix.some(({ repository, prepare_dependencies, prepare_script }) =>
+		repository === 'NhanAZ-Plugins/MagicCrates' && prepare_dependencies === 'true'
+		&& prepare_script === 'tools/prepare-axolotl-compat.php'));
+	assert.ok(matrix.some(({ repository, prepare_dependencies }) =>
+		repository === 'nicholass003/LittleBrother' && prepare_dependencies === 'true'));
 	for (const repository of ['NhanAZ-Plugins/CustomJoinSound', 'NhanAZ-Plugins/VisibleBorder', 'NhanAZ-Plugins/NetherReactor', 'NhanAZ-Plugins/PrismGhostBlock']) {
 		assert.ok(matrix.some(({ repository: candidate, type, dependencies }) => candidate === repository && type === 'plugin' && dependencies.some(({ name }) => name === 'ResourcePackManager')));
 	}

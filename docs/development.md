@@ -65,6 +65,8 @@ The scheduled and manually dispatched [`ecosystem-compatibility.yml`](../.github
 
 [`ecosystem-compatibility.json`](ecosystem-compatibility.json) records each repository's project path, plugin or virion roles, and whether a plugin build needs locked Composer preparation. Each job checks out the repository's current default branch. The matrix generator checks that its repository set matches the public inventory, and each job checks the current manifests against the recorded profile before building. Refresh the profile when a repository is added to or removed from the inventory, changes its role manifests at the recorded path, or changes whether it needs Composer preparation.
 
+An optional `prepare_script` runs from the project directory after Composer installs, when enabled, and before DevTools prepares virions. Use it for project-specific source adjustments that the project's own build requires.
+
 Runs are weekly and manual, use the DevTools revision that owns the workflow run, and build up to 12 projects at a time. Each job records the resolved source commit and, after a successful build, the PHAR identity and SHA-256 in its Actions summary. The workflow has read-only repository permissions, does not run on pull requests, and does not create issues, upload artifacts, publish releases, or gate releases.
 
 A failed build is evidence to investigate, not an automatic verdict that DevTools caused it. This workflow checks packaging against the current PHP 8.4 build environment. It does not prove runtime behavior on Axolotl-PM. The separate [runtime smoke harness](runtime-validation.md) remains responsible for that evidence.

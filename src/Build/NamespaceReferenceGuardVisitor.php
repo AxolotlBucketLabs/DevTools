@@ -106,6 +106,7 @@ final class NamespaceReferenceGuardVisitor extends NodeVisitorAbstract
 				&& !($this->composerClassmap && $argument->value instanceof Expr\Variable)
 				&& !DynamicClassReferencePolicy::allowsCalledClassReflection($node)
 				&& !DynamicClassReferencePolicy::allowsBoundObjectReflection($node)
+				&& !DynamicClassReferencePolicy::allowsGuardedObjectPropertyReflection($node)
 				&& !$this->isStaticClassExpression($argument->value)) {
 				throw new BuildException(
 					"Cannot prove that dynamic {$node->class->toString()} construction on line {$node->getStartLine()} is independent of an undeclared virion.",

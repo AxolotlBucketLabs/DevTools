@@ -189,6 +189,33 @@ async function downloadVirionPhar(dependency, destination) {
 	return sha256;
 }
 
+function prepareProjectSources({ prepareDependencies, devtoolsDirectory, projectDirectory, prepareScript, composerVirions, summary }, runCommand = run) {
+	if (prepareDependencies === 'true') {
+		runCommand('composer', [
+			'install', `--working-dir=${devtoolsDirectory}`, '--prefer-dist', '--no-interaction', '--no-progress', '--no-scripts', '--no-plugins', '--ignore-platform-req=ext-webrtc',
+		]);
+		runCommand('composer', [
+			'install', `--working-dir=${projectDirectory}`, '--no-dev', '--no-scripts', '--no-plugins', '--no-autoloader', '--prefer-dist', '--no-interaction', '--no-progress', '--ignore-platform-req=ext-webrtc',
+		]);
+	}
+
+	if (prepareScript !== '') {
+		const scriptPath = ensureInside(projectDirectory, join(projectDirectory, prepareScript), 'Preparation script');
+		if (!existsSync(scriptPath)) {
+			throw new Error(`Project preparation script does not exist: ${prepareScript}`);
+		}
+		runCommand('php', [scriptPath], { cwd: projectDirectory });
+		summary.push(`- Project preparation: \`${prepareScript}\``);
+	}
+
+	if (prepareDependencies === 'true') {
+		runCommand('php', [
+			join(devtoolsDirectory, 'bin', 'devtools.php'), 'prepare', `--project=${projectDirectory}`, `--virions=${composerVirions}`, '--json',
+		]);
+		summary.push('- Composer preparation: completed from the committed lockfile');
+	}
+}
+
 async function prepare() {
 	const projectDirectory = resolve(process.env.PROJECT_DIR ?? '');
 	const devtoolsDirectory = resolve(process.env.DEVTOOLS_DIR ?? '');
@@ -215,28 +242,7 @@ async function prepare() {
 	const summary = [];
 
 	try {
-		if (prepareScript !== '') {
-			const scriptPath = ensureInside(projectDirectory, join(projectDirectory, prepareScript), 'Preparation script');
-			if (!existsSync(scriptPath)) {
-				throw new Error(`Project preparation script does not exist: ${prepareScript}`);
-			}
-			run('php', [scriptPath], { cwd: projectDirectory });
-			summary.push(`- Project preparation: \`${prepareScript}\``);
-		}
-
-		if (prepareDependencies === 'true') {
-			run('composer', [
-				'install', `--working-dir=${devtoolsDirectory}`, '--prefer-dist', '--no-interaction', '--no-progress', '--no-scripts', '--no-plugins', '--ignore-platform-req=ext-webrtc',
-			]);
-			run('composer', [
-				'install', `--working-dir=${projectDirectory}`, '--no-dev', '--no-scripts', '--no-plugins', '--no-autoloader', '--prefer-dist', '--no-interaction', '--no-progress', '--ignore-platform-req=ext-webrtc',
-			]);
-			run('php', [
-				join(devtoolsDirectory, 'bin', 'devtools.php'), 'prepare', `--project=${projectDirectory}`, `--virions=${composerVirions}`, '--json',
-			]);
-			summary.push('- Composer preparation: completed from the committed lockfile');
-		}
-
+		prepareProjectSources({ prepareDependencies, devtoolsDirectory, projectDirectory, prepareScript, composerVirions, summary });
 		mkdirSync(dependencyVirions, { recursive: true });
 		for (const dependency of dependencies) {
 			if (dependency.type === 'git') {
@@ -276,4 +282,4 @@ if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(resolve(p
 	});
 }
 
-export { parseDependencies, requireRelativePath };
+export { parseDependencies, prepareProjectSources, requireRelativePath };

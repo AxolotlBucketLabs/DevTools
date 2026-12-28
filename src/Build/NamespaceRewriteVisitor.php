@@ -122,6 +122,7 @@ final class NamespaceRewriteVisitor extends NodeVisitorAbstract
 				&& !($this->composerClassmap && $argument->value instanceof Expr\Variable)
 				&& !DynamicClassReferencePolicy::allowsCalledClassReflection($node)
 				&& !DynamicClassReferencePolicy::allowsBoundObjectReflection($node)
+				&& !DynamicClassReferencePolicy::allowsGuardedObjectPropertyReflection($node)
 				&& !$this->isStaticClassExpression($argument->value)) {
 				throw new BuildException(
 					"Cannot safely shade dynamic {$node->class->toString()} construction on line {$node->getStartLine()}.",

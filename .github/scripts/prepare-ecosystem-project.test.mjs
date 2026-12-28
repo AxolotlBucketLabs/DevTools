@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import { join } from 'node:path';
 import { test } from 'node:test';
-import { parseDependencies, requireRelativePath } from './prepare-ecosystem-project.mjs';
+import { fileURLToPath } from 'node:url';
+import { parseDependencies, prepareProjectSources, requireRelativePath } from './prepare-ecosystem-project.mjs';
 
 test('dependency staging accepts only pinned Git commits and checksummed PHAR releases', () => {
 	const dependencies = parseDependencies(JSON.stringify([
@@ -17,4 +19,27 @@ test('dependency staging rejects paths that can escape the checkout', () => {
 	assert.throws(() => requireRelativePath('../virions', 'Virions path'), /safe relative path/);
 	assert.throws(() => requireRelativePath('/tmp/virions', 'Virions path'), /safe relative path/);
 	assert.throws(() => requireRelativePath('C:\\outside\\virions', 'Virions path'), /safe relative path/);
+});
+
+test('project preparation runs after Composer installs and before virion preparation', () => {
+	const projectDirectory = fileURLToPath(new URL('../../', import.meta.url));
+	const calls = [];
+	const options = {
+		prepareDependencies: 'true',
+		devtoolsDirectory: projectDirectory,
+		projectDirectory,
+		prepareScript: 'README.md',
+		composerVirions: join(projectDirectory, 'unused-virions'),
+		summary: [],
+	};
+	prepareProjectSources(options, (command, args) => calls.push({ command, args }));
+	assert.deepEqual(calls.map(({ command }) => command), ['composer', 'composer', 'php', 'php']);
+	assert.equal(calls[0].args[0], 'install');
+	assert.equal(calls[1].args[0], 'install');
+	assert.equal(calls[2].args[0], join(projectDirectory, 'README.md'));
+	assert.equal(calls[3].args[1], 'prepare');
+
+	calls.length = 0;
+	prepareProjectSources({ ...options, prepareDependencies: 'false', summary: [] }, (command, args) => calls.push({ command, args }));
+	assert.deepEqual(calls.map(({ command }) => command), ['php']);
 });

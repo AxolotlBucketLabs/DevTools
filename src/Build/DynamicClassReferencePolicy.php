@@ -30,6 +30,7 @@ use AxolotlBucketLabs\DevTools\Vendor\PhpParser\Node\Scalar\MagicConst\Class_ as
 use AxolotlBucketLabs\DevTools\Vendor\PhpParser\Node\Scalar\String_;
 use AxolotlBucketLabs\DevTools\Vendor\PhpParser\Node\Stmt\Class_ as ClassStatement;
 use AxolotlBucketLabs\DevTools\Vendor\PhpParser\Node\Stmt\ClassMethod;
+use AxolotlBucketLabs\DevTools\Vendor\PhpParser\Node\Stmt\ElseIf_;
 use AxolotlBucketLabs\DevTools\Vendor\PhpParser\Node\Stmt\Expression as ExpressionStatement;
 use AxolotlBucketLabs\DevTools\Vendor\PhpParser\Node\Stmt\If_;
 use AxolotlBucketLabs\DevTools\Vendor\PhpParser\Node\Stmt\Namespace_;
@@ -263,6 +264,42 @@ final class DynamicClassReferencePolicy
 			&& count($node->args) === 1 && !$argument->unpack
 			&& $argument->value instanceof Variable
 			&& $argument->value->name === 'this' && self::hasBoundThis($node);
+	}
+
+	/**
+	 * ReflectionProperty accepts an object without resolving a class-name string.
+	 * Require an immediate instanceof branch and a literal property name so the
+	 * variable cannot have been reassigned before construction.
+	 */
+	public static function allowsGuardedObjectPropertyReflection(New_ $node) : bool
+	{
+		if (!$node->class instanceof Name || !self::isGlobalName($node->class, 'reflectionproperty')
+			|| count($node->args) !== 2) {
+			return false;
+		}
+
+		[$object, $property] = $node->args;
+		if (!$object instanceof Arg || !$property instanceof Arg || $object->unpack || $property->unpack
+			|| $object->name !== null || $property->name !== null
+			|| !$object->value instanceof Variable || !is_string($object->value->name)
+			|| !$property->value instanceof String_) {
+			return false;
+		}
+
+		$assignment = $node->getAttribute('parent');
+		if (!$assignment instanceof Assign || $assignment->expr !== $node || !$assignment->var instanceof Variable
+			|| !is_string($assignment->var->name)) {
+			return false;
+		}
+		$statement = $assignment->getAttribute('parent');
+		if (!$statement instanceof ExpressionStatement || $statement->expr !== $assignment) {
+			return false;
+		}
+		$branch = $statement->getAttribute('parent');
+		return ($branch instanceof If_ || $branch instanceof ElseIf_)
+			&& ($branch->stmts[0] ?? null) === $statement
+			&& $branch->cond instanceof Instanceof_ && $branch->cond->class instanceof Name
+			&& $branch->cond->expr instanceof Variable && $branch->cond->expr->name === $object->value->name;
 	}
 
 	public static function reflectionClassNameArgument(New_ $node) : ?Arg

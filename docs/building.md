@@ -84,6 +84,7 @@ Other builds accept specific dynamic patterns when the shader can verify their b
 - Unannotated `return $object::class` immediately after `$object instanceof StaticClass || throw ...` in the same function.
 - Packaging sentinels in the exact form `__CLASS__ !== 'original\\Class'`.
 - The late-bound `get_called_class()` plus `ReflectionClass($className)` pattern remains unchanged. DevTools does not replace `$className` with `$this`, because closures may be rebound without an object.
+- `ReflectionProperty($object, 'property')` is supported when it is assigned as the first statement of an `instanceof` branch for the same variable. The object already exists, so the reflection does not resolve a class-name string. Other unproven dynamic targets remain subject to validation.
 
 Conditional guards, reassignment after validation, mutable class maps, and unrelated class-name strings do not satisfy these rules. Successful dependency preparation alone does not prove that source can be shaded.
 

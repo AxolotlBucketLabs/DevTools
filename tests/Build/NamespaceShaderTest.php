@@ -730,6 +730,57 @@ PHP);
 		self::assertSame('Fixture\\ConcreteThread', (new \ReflectionMethod($thread, 'reflectedClass'))->invoke($thread));
 	}
 
+	public function test_guarded_object_property_reflection_is_allowed() : void
+	{
+		$directory = $this->temporaryDirectory . '/src';
+		$this->filesystem->ensureDirectory($directory);
+		$path = $directory . '/Guarded.php';
+		file_put_contents($path, <<<'PHP'
+<?php
+namespace Fixture;
+final class Guarded {
+    public function read(object $data): mixed {
+        if ($data instanceof \Shared\Virion\First) {
+            $reflection = new \ReflectionProperty($data, 'value');
+        } elseif ($data instanceof \Shared\Virion\Second) {
+            $reflection = new \ReflectionProperty($data, 'value');
+        } else {
+            return null;
+        }
+        return $reflection->getValue($data);
+    }
+}
+PHP);
+		$shader = new NamespaceShader();
+		$shader->shadeDirectory($directory, ['Shared\\Virion' => 'Fixture\\Shade\\Shared']);
+		$shader->assertNoNamespaceReferences($directory, ['Shared\\Virion']);
+		$result = file_get_contents($path);
+		self::assertIsString($result);
+		self::assertSame(2, substr_count($result, 'new \\ReflectionProperty($data,'));
+		self::assertStringContainsString('\\Fixture\\Shade\\Shared\\First', $result);
+	}
+
+	/** @return iterable<string, array{string}> */
+	public static function unsafePropertyReflectionProvider() : iterable
+	{
+		yield 'unguarded' => ['function f($data) { $r = new \\ReflectionProperty($data, "value"); }'];
+		yield 'different variable' => ['function f($data, $other) { if ($data instanceof \\stdClass) { $r = new \\ReflectionProperty($other, "value"); } }'];
+		yield 'reassigned variable' => ['function f($data, $name) { if ($data instanceof \\stdClass) { $data = $name; $r = new \\ReflectionProperty($data, "value"); } }'];
+		yield 'else branch' => ['function f($data) { if ($data instanceof \\stdClass) {} else { $r = new \\ReflectionProperty($data, "value"); } }'];
+		yield 'dynamic property' => ['function f($data, $name) { if ($data instanceof \\stdClass) { $r = new \\ReflectionProperty($data, $name); } }'];
+	}
+
+	/** @dataProvider unsafePropertyReflectionProvider */
+	public function test_unproven_property_reflection_is_rejected(string $source) : void
+	{
+		$directory = $this->temporaryDirectory . '/src';
+		$this->filesystem->ensureDirectory($directory);
+		file_put_contents($directory . '/Unsafe.php', "<?php\nnamespace Fixture;\n" . $source);
+		$this->expectException(BuildException::class);
+		$this->expectExceptionMessage('dynamic');
+		(new NamespaceShader())->shadeDirectory($directory, ['Shared\\Virion' => 'Fixture\\Shade\\Shared']);
+	}
+
 	public function test_arbitrary_reflection_class_string_is_still_rejected() : void
 	{
 		$directory = $this->temporaryDirectory . DIRECTORY_SEPARATOR . 'src';
