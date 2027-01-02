@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "674b7b1d4bf2b73b2a9653e1dcb58385",
+    "content-hash": "3c20b9413afa9f63c8dbabe36be46996",
     "packages": [
         {
             "name": "nikic/php-parser",
@@ -303,12 +303,12 @@
             "version": "5.53.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/axolotl-pm/PocketMine-MP",
+                "url": "https://github.com/axolotl-pm/Axolotl-PM",
                 "reference": "6f76778a7bed75ca75046d2f0c185bef1ed59ae9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/axolotl-pm/PocketMine-MP/zipball/6f76778a7bed75ca75046d2f0c185bef1ed59ae9",
+                "url": "https://api.github.com/repos/axolotl-pm/Axolotl-PM/zipball/6f76778a7bed75ca75046d2f0c185bef1ed59ae9",
                 "reference": "6f76778a7bed75ca75046d2f0c185bef1ed59ae9",
                 "shasum": ""
             },
@@ -5329,5 +5329,5 @@
     "platform-overrides": {
         "php": "8.4.0"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

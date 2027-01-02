@@ -33,9 +33,9 @@ jobs:
           VERIFY_BASELINE: ${{ inputs.verify_baseline || false }}
         run: |
           set -euo pipefail
-          release="$(gh api repos/axolotl-pm/PocketMine-MP/releases/latest)"
+          release="$(gh api repos/axolotl-pm/Axolotl-PM/releases/latest)"
           tag="$(jq -er '.tag_name' <<< "$release")"
-          sha="$(gh api "repos/axolotl-pm/PocketMine-MP/commits/$tag" --jq '.sha')"
+          sha="$(gh api "repos/axolotl-pm/Axolotl-PM/commits/$tag" --jq '.sha')"
           phar_url="$(jq -er '.assets[] | select(.name == "PocketMine-MP.phar") | .browser_download_url' <<< "$release")"
           digest="$(jq -er '.assets[] | select(.name == "PocketMine-MP.phar") | .digest' <<< "$release")"
           [[ "$sha" =~ ^[0-9a-f]{40}$ && "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
@@ -63,7 +63,7 @@ jobs:
         if: steps.release.outputs.candidate == 'true'
         uses: actions/checkout@v7.0.1
         with:
-          repository: axolotl-pm/PocketMine-MP
+          repository: axolotl-pm/Axolotl-PM
           ref: ${{ steps.release.outputs.sha }}
           path: .devtools-dependencies/axolotl-pm
           persist-credentials: false
@@ -269,7 +269,7 @@ jobs:
             exit 0
           fi
           {
-            printf 'Stable release: https://github.com/axolotl-pm/PocketMine-MP/releases/tag/%s\n\n' "$SERVER_TAG"
+            printf 'Stable release: https://github.com/axolotl-pm/Axolotl-PM/releases/tag/%s\n\n' "$SERVER_TAG"
             printf 'Source commit: `%s`\n\n' "$SERVER_SHA"
             printf 'DevTools-owned fixture check: %s\n\n' "$GATE_STATUS"
             printf 'Workflow evidence: %s/%s/actions/runs/%s\n\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"

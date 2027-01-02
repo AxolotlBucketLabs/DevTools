@@ -9,7 +9,7 @@
     "repositories": [
         {
             "type": "vcs",
-            "url": "https://github.com/axolotl-pm/PocketMine-MP",
+            "url": "https://github.com/axolotl-pm/Axolotl-PM",
             "no-api": true
         }
     ],

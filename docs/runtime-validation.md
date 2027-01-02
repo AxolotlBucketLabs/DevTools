@@ -92,10 +92,10 @@ The [upstream folder loader](https://github.com/pmmp/DevTools/blob/37a4db84df23f
 audited at commit `37a4db84df23f26f26fa4d1431abc279e99c0540`
 registers its source root with the server's `ThreadSafeClassLoader`. DevTools
 retains that integration and adds its own manifest and path diagnostics.
-Axolotl-PM's [pinned plugin manager](https://github.com/axolotl-pm/PocketMine-MP/blob/6f76778a7bed75ca75046d2f0c185bef1ed59ae9/src/plugin/PluginManager.php)
+Axolotl-PM's [pinned plugin manager](https://github.com/axolotl-pm/Axolotl-PM/blob/6f76778a7bed75ca75046d2f0c185bef1ed59ae9/src/plugin/PluginManager.php)
 owns API compatibility and ordering for hard and soft dependencies and enable failures.
 DevTools does not implement a parallel plugin manager.
-The [pinned thread-safe class loader](https://github.com/axolotl-pm/PocketMine-MP/blob/6f76778a7bed75ca75046d2f0c185bef1ed59ae9/src/thread/ThreadSafeClassLoader.php)
+The [pinned thread-safe class loader](https://github.com/axolotl-pm/Axolotl-PM/blob/6f76778a7bed75ca75046d2f0c185bef1ed59ae9/src/thread/ThreadSafeClassLoader.php)
 uses shared synchronized lookup tables. The runtime scenarios verify actual
 worker autoloading. They do not exhaust every possible registration timing.
 

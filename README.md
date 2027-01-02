@@ -1,6 +1,6 @@
 # DevTools
 
-Load [Axolotl-PM](https://github.com/axolotl-pm/PocketMine-MP) plugins from folders, share development virions, and build standalone PHARs through server commands, the CLI, or GitHub Actions.
+Load [Axolotl-PM](https://github.com/axolotl-pm/Axolotl-PM) plugins from folders, share development virions, and build standalone PHARs through server commands, the CLI, or GitHub Actions.
 
 See the [architecture overview](ARCHITECTURE.md) for how folder loading, shared virions, and PHAR builds fit together.
 

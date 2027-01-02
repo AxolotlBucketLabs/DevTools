@@ -134,7 +134,7 @@ jobs:
         if: inputs.axolotl-ref != ''
         uses: actions/checkout@v7.0.1
         with:
-          repository: axolotl-pm/PocketMine-MP
+          repository: axolotl-pm/Axolotl-PM
           ref: ${{ inputs.axolotl-ref }}
           path: .devtools-dependencies/axolotl-pm
           persist-credentials: false

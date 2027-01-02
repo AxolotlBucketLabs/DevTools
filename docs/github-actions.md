@@ -110,7 +110,7 @@ Check out the Axolotl-PM source, then pass its local path to the composite actio
 ```yaml
       - uses: actions/checkout@v7
         with:
-          repository: axolotl-pm/PocketMine-MP
+          repository: axolotl-pm/Axolotl-PM
           ref: 5.53.0
           path: .devtools-server
           persist-credentials: false

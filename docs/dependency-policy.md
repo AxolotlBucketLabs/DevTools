@@ -16,7 +16,7 @@ PHP 8.4 is the source, CLI and build minimum. The complete CI quality gate runs 
 
 ## Abandoned server dependencies
 
-All ten packages below are required by [Axolotl-PM 5.53.0](https://github.com/axolotl-pm/PocketMine-MP/blob/6f76778a7bed75ca75046d2f0c185bef1ed59ae9/composer.json) and appear in the development section of DevTools' lockfile. Packagist marks each abandoned without a suggested replacement. Their source repositories are archived.
+All ten packages below are required by [Axolotl-PM 5.53.0](https://github.com/axolotl-pm/Axolotl-PM/blob/6f76778a7bed75ca75046d2f0c185bef1ed59ae9/composer.json) and appear in the development section of DevTools' lockfile. Packagist marks each abandoned without a suggested replacement. Their source repositories are archived.
 
 | Package | Locked version |
 | --- | --- |

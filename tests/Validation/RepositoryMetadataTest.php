@@ -122,7 +122,7 @@ final class RepositoryMetadataTest extends TestCase
 		self::assertStringNotContainsString('retention-days', $ci);
 		self::assertStringNotContainsString('retention-days', $candidate);
 		self::assertStringContainsString('Optional Axolotl-PM Git ref (release tag, branch, or full commit SHA)', $reusable);
-		self::assertStringContainsString('repository: axolotl-pm/PocketMine-MP', $reusable);
+		self::assertStringContainsString('repository: axolotl-pm/Axolotl-PM', $reusable);
 		self::assertStringContainsString('Inspect built PHAR archive', $reusable);
 		self::assertStringContainsString('Fixture PHAR', $ci);
 		self::assertStringNotContainsString('default: main', $reusable);
@@ -164,9 +164,12 @@ final class RepositoryMetadataTest extends TestCase
 			$source = $package['source'] ?? null;
 			self::assertIsString($version);
 			self::assertIsArray($source);
+			self::assertSame('https://github.com/axolotl-pm/Axolotl-PM', $source['url'] ?? null);
 			$reference = $source['reference'] ?? null;
 			self::assertIsString($reference);
 			self::assertMatchesRegularExpression('/^[a-f0-9]{40}$/', $reference);
+			self::assertStringContainsString('repository: axolotl-pm/Axolotl-PM', $monitor);
+			self::assertStringContainsString('repos/axolotl-pm/Axolotl-PM/releases/latest', $monitor);
 			self::assertStringContainsString('axolotl-ref: ' . $version, $ci);
 			self::assertStringContainsString('BASELINE_TAG: "' . $version . '"', $monitor);
 			self::assertStringContainsString('BASELINE_SHA: ' . $reference, $monitor);
