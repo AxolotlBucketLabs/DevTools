@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 4.3.1 - 2027-01-02
+
+### Changed
+
+- Use the renamed Axolotl-PM repository for Composer, GitHub Actions and documentation.
 
 ### Compatibility
 

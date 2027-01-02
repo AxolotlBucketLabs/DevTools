@@ -1,12 +1,11 @@
-# DevTools 4.3.0
+# DevTools 4.3.1
 
-DevTools now preserves the original virion antigen namespace when shading libraries into standalone plugin PHARs. The shaded namespace format changes from `<base>\_DevTools\<virion>_<hash>` to `<base>\_DevTools\_<hash>\<antigen>`, matching Poggit and Pharynx while keeping the deterministic 12-character SHA-256 hash input unchanged.
+This patch updates the Axolotl-PM source repository URLs and the development and compatibility baseline to 5.53.1.
 
 ## Changes and compatibility
 
-- Shaded classes, stack traces, and thread names keep the original virion namespace suffix after `_<hash>`.
-- External checks that scan shaded PHP source with raw substring matching for an antigen should use an AST or boundary-aware check.
-- PHP 8.4 remains the minimum supported version. CI covers PHP 8.4 and 8.5.
-- Development and compatibility checks target Axolotl-PM 5.53.0.
+- GitHub Actions and Composer now use the renamed Axolotl-PM repository.
+- Development dependencies use the JsonMapper security patch pinned by Axolotl-PM 5.53.1. The shipped DevTools PHAR does not bundle the server or JsonMapper.
+- PHP 8.4 remains the minimum supported version. CI also covers PHP 8.5.
 
-Verify `SHA256SUMS.txt.asc` with the maintainer's GPG key before checking release assets against `SHA256SUMS.txt`.
+Download `DevTools-4.3.1.phar` and `SHA256SUMS.txt` from the release. Verify `SHA256SUMS.txt.asc` with the maintainer's GPG key before checking the asset hashes.
