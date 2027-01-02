@@ -41,9 +41,7 @@ final class ThreadBuildJobRunner implements BuildJobRunner
 		$this->tickSleeper = $server->getTickSleeper();
 		$requests = new ThreadSafeArray();
 		$responses = new ThreadSafeArray();
-		$this->sleeperEntry = $this->tickSleeper->addNotifier(function () : void {
-			$this->drain();
-		});
+		$this->sleeperEntry = $this->tickSleeper->addNotifier($this->drain(...));
 		$this->worker = new BuildWorkerThread($requests, $responses, $this->sleeperEntry);
 		$this->worker->start();
 	}

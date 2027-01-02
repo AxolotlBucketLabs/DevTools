@@ -33,15 +33,7 @@ final class VirionDependencyResolver
 		$selected = [];
 		$states = [];
 		for ($iteration = 0; $iteration < self::MAX_SELECTION_PASSES; ++$iteration) {
-			$requirements = [];
-			foreach ($roots as $requirement) {
-				$requirements[VirionName::key($requirement->name)][] = $requirement;
-			}
-			foreach (array_intersect_key($selected, $this->reachable($selected, $roots)) as $project) {
-				foreach ($project->manifest->requirements as $requirement) {
-					$requirements[VirionName::key($requirement->name)][] = $requirement;
-				}
-			}
+			$requirements = $this->collectRequirements($selected, $roots);
 			$next = [];
 			$failures = [];
 			foreach ($requirements as $key => $constraints) {
@@ -91,6 +83,25 @@ final class VirionDependencyResolver
 			$selected = $next;
 		}
 		throw new VirionException('Virion dependency graph exceeds ' . self::MAX_SELECTION_PASSES . ' selection passes. Reduce or pin the local dependency graph.');
+	}
+
+	/**
+	 * @param array<string, VirionProject> $selected
+	 * @param list<VirionRequirement>      $roots
+	 * @return array<string, non-empty-list<VirionRequirement>>
+	 */
+	private function collectRequirements(array $selected, array $roots) : array
+	{
+		$requirements = [];
+		foreach ($roots as $requirement) {
+			$requirements[VirionName::key($requirement->name)][] = $requirement;
+		}
+		foreach (array_intersect_key($selected, $this->reachable($selected, $roots)) as $project) {
+			foreach ($project->manifest->requirements as $requirement) {
+				$requirements[VirionName::key($requirement->name)][] = $requirement;
+			}
+		}
+		return $requirements;
 	}
 
 	/**
