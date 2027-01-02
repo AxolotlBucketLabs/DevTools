@@ -18,7 +18,7 @@ jobs:
     name: Fixture PHAR
     uses: ./.github/workflows/build-plugin.yml
     with:
-      axolotl-ref: 5.53.0
+      axolotl-ref: 5.53.1
       project: tests/Fixtures/ValidPlugin
       phpstan: max
 

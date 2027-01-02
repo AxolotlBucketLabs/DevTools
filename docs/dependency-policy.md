@@ -6,9 +6,11 @@ DevTools targets Axolotl-PM only. Folder loading, virion selection, dependency p
 
 The accepted Composer runtime requirements are PHP `^8.4`, `ext-json`, `ext-phar`, `ext-zip`, `ext-yaml`, and `nikic/php-parser:^5.6`. The parser is essential for AST-based shading and its existing license is retained. The lockfile selects `nikic/php-parser` `v5.9.0`.
 
-The accepted development requirements are `friendsofphp/php-cs-fixer:^3.64`, `phpstan/phpstan:^2.1`, `phpunit/phpunit:^10.5`, and `axolotl-pm/pocketmine-mp:5.53.0`. Axolotl-PM is pinned by `composer.lock`, rather than resolved afresh for a test run. Packages such as Symfony components or Composer utilities are dependencies of those tools/server packages, not direct runtime dependencies introduced by DevTools.
+The accepted development requirements are `friendsofphp/php-cs-fixer:^3.64`, `phpstan/phpstan:^2.1`, `phpunit/phpunit:^10.5`, and `axolotl-pm/pocketmine-mp:5.53.1`. Axolotl-PM is pinned by `composer.lock`, rather than resolved afresh for a test run. Packages such as Symfony components or Composer utilities are dependencies of those tools/server packages, not direct runtime dependencies introduced by DevTools.
 
-Axolotl-PM 5.53.0 requires BedrockProtocol 65.0.0 and NetherNet 0.4.0 in the lockfile. Installing the development dependencies therefore also requires `ext-webrtc`. Use an Axolotl-PM PHP binary with the required extensions.
+Axolotl-PM 5.53.1 requires BedrockProtocol 65.0.0 and NetherNet 0.4.0 in the lockfile. Installing the development dependencies therefore also requires `ext-webrtc`. Use an Axolotl-PM PHP binary with the required extensions.
+
+The root Composer repositories include [Axolotl-PM's JsonMapper fork](https://github.com/axolotl-pm/jsonmapper) so the development installation uses the security patch pinned by the server. Composer does not inherit repository definitions from dependencies.
 
 The standalone CLI uses Axolotl-PM manifest value objects from the development installation. Its documented source-checkout installation therefore includes development dependencies, even though the CLI never starts a server. On a server, Axolotl-PM supplies those classes. The shipped DevTools plugin PHAR does not contain Axolotl-PM, PHPUnit, PHPStan, PHP CS Fixer, or Composer's autoloader.
 
@@ -16,7 +18,7 @@ PHP 8.4 is the source, CLI and build minimum. The complete CI quality gate runs 
 
 ## Abandoned server dependencies
 
-All ten packages below are required by [Axolotl-PM 5.53.0](https://github.com/axolotl-pm/Axolotl-PM/blob/6f76778a7bed75ca75046d2f0c185bef1ed59ae9/composer.json) and appear in the development section of DevTools' lockfile. Packagist marks each abandoned without a suggested replacement. Their source repositories are archived.
+All ten packages below are required by [Axolotl-PM 5.53.1](https://github.com/axolotl-pm/Axolotl-PM/blob/04cc0412351250f0b8c818d21b480fd5a4d0c577/composer.json) and appear in the development section of DevTools' lockfile. Packagist marks each abandoned without a suggested replacement. Their source repositories are archived.
 
 | Package | Locked version |
 | --- | --- |

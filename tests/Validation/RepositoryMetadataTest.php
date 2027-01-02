@@ -50,7 +50,7 @@ final class RepositoryMetadataTest extends TestCase
 		self::assertSame('8.4.0', $platform['php'] ?? null);
 		$requireDev = $composer['require-dev'] ?? null;
 		self::assertIsArray($requireDev);
-		self::assertSame('5.53.0', $requireDev['axolotl-pm/pocketmine-mp'] ?? null);
+		self::assertSame('5.53.1', $requireDev['axolotl-pm/pocketmine-mp'] ?? null);
 		self::assertArrayNotHasKey('pocketmine/pocketmine-mp', $requireDev);
 		self::assertIsString($changelog);
 		self::assertStringContainsString('## ' . $version . ' -', $changelog);
@@ -176,6 +176,37 @@ final class RepositoryMetadataTest extends TestCase
 			return;
 		}
 		self::fail('The server dependency must be present in composer.lock.');
+	}
+
+	public function test_locked_jsonmapper_matches_the_server_security_patch() : void
+	{
+		$contents = file_get_contents(dirname(__DIR__, 2) . '/composer.lock');
+		self::assertIsString($contents);
+		$lock = json_decode($contents, true, \AxolotlBucketLabs\DevTools\Support\JsonLimits::MAX_NESTING_DEPTH, JSON_THROW_ON_ERROR);
+		self::assertIsArray($lock);
+		$packages = $lock['packages-dev'] ?? null;
+		self::assertIsArray($packages);
+		$constraint = null;
+		$source = null;
+		foreach ($packages as $package) {
+			self::assertIsArray($package);
+			if (($package['name'] ?? null) === 'axolotl-pm/pocketmine-mp') {
+				$requirements = $package['require'] ?? null;
+				self::assertIsArray($requirements);
+				$constraint = $requirements['netresearch/jsonmapper'] ?? null;
+			} elseif (($package['name'] ?? null) === 'netresearch/jsonmapper') {
+				$source = $package['source'] ?? null;
+			}
+		}
+		self::assertIsString($constraint);
+		self::assertSame(1, preg_match('/^dev-master#([a-f0-9]{7,40}) as /', $constraint, $matches));
+		$expectedReference = $matches[1] ?? null;
+		self::assertIsString($expectedReference);
+		self::assertIsArray($source);
+		self::assertSame('https://github.com/axolotl-pm/jsonmapper.git', $source['url'] ?? null);
+		$reference = $source['reference'] ?? null;
+		self::assertIsString($reference);
+		self::assertStringStartsWith($expectedReference, $reference);
 	}
 
 	public function test_compatibility_monitor_uses_the_latest_stable_builder_channel() : void

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Compatibility
+
+- Update the development and compatibility baseline to Axolotl-PM 5.53.1, including its patched JsonMapper dependency.
+
 ## 4.3.0 - 2026-12-26
 
 ### Changed

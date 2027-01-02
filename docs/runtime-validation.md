@@ -7,10 +7,10 @@ additional boundary.
 
 ## Verified target
 
-- Axolotl-PM **5.53.0**, commit
-  **`6f76778a7bed75ca75046d2f0c185bef1ed59ae9`**, the development dependency in
+- Axolotl-PM **5.53.1**, commit
+  **`04cc0412351250f0b8c818d21b480fd5a4d0c577`**, the development dependency in
   DevTools' `composer.lock`.
-- Windows x64, **PHP 8.4.27 ZTS** with Axolotl-PM's required extensions, including
+- Windows x64, **PHP 8.4.28 ZTS** with Axolotl-PM's required extensions, including
   `pmmpthread`. PHP 8.4 is the source compatibility baseline. The complete CI
 quality gate also runs on PHP 8.5. This runtime result does not claim an
 executed PHP 8.5 server test.
@@ -62,7 +62,7 @@ scenario passes.
 
 ## Executed scenarios
 
-All six scenarios below passed against the verified target on Windows x64 with PHP 8.4.27 ZTS.
+All six scenarios below passed against the verified target on Windows x64 with PHP 8.4.28 ZTS.
 
 | Scenario | Installed inputs | Runtime assertions |
 | --- | --- | --- |
@@ -92,10 +92,10 @@ The [upstream folder loader](https://github.com/pmmp/DevTools/blob/37a4db84df23f
 audited at commit `37a4db84df23f26f26fa4d1431abc279e99c0540`
 registers its source root with the server's `ThreadSafeClassLoader`. DevTools
 retains that integration and adds its own manifest and path diagnostics.
-Axolotl-PM's [pinned plugin manager](https://github.com/axolotl-pm/Axolotl-PM/blob/6f76778a7bed75ca75046d2f0c185bef1ed59ae9/src/plugin/PluginManager.php)
+Axolotl-PM's [pinned plugin manager](https://github.com/axolotl-pm/Axolotl-PM/blob/04cc0412351250f0b8c818d21b480fd5a4d0c577/src/plugin/PluginManager.php)
 owns API compatibility and ordering for hard and soft dependencies and enable failures.
 DevTools does not implement a parallel plugin manager.
-The [pinned thread-safe class loader](https://github.com/axolotl-pm/Axolotl-PM/blob/6f76778a7bed75ca75046d2f0c185bef1ed59ae9/src/thread/ThreadSafeClassLoader.php)
+The [pinned thread-safe class loader](https://github.com/axolotl-pm/Axolotl-PM/blob/04cc0412351250f0b8c818d21b480fd5a4d0c577/src/thread/ThreadSafeClassLoader.php)
 uses shared synchronized lookup tables. The runtime scenarios verify actual
 worker autoloading. They do not exhaust every possible registration timing.
 
